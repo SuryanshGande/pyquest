@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/Suryansh%20Gande/Downloads/pyquest%20(10).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyQuest 🐍 — Learn Python the Fun Way!</title>
+<link href="./PyQuest 🐍 — Learn Python the Fun Way!-final_files/css2" rel="stylesheet">
+<script src="./PyQuest 🐍 — Learn Python the Fun Way!-final_files/pyodide.js.download"></script>
+<style>
+:root{--navy:#1A237E;--sky:#4FC3F7;--sun:#FFD54F;--coral:#FF7043;--cream:#FFFDE7;--muted:#546E7A;--success:#43A047;--danger:#E53935;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* LOGIN */
+#loginScreen{background:linear-gradient(135deg,#1A237E,#0D47A1);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;}
+#loginScreen.active{display:flex;}
+.login-card{background:#fff;border-radius:32px;padding:2.5rem 2rem;width:100%;max-width:420px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.35);}
+.snake-logo{font-size:4rem;margin-bottom:0.5rem;display:block;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.login-title{font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--navy);}
+.login-sub{color:var(--muted);font-size:0.9rem;margin-bottom:1.5rem;}
+.login-input{width:100%;padding:.85rem 1.2rem;border:2px solid #E3E8FF;border-radius:14px;font-size:1rem;font-family:'Nunito',sans-serif;margin-bottom:1rem;outline:none;transition:border .2s;}
+.login-input:focus{border-color:var(--sky);}
+.btn-login{width:100%;padding:1rem;background:linear-gradient(135deg,#1A237E,#283593);color:#fff;border:none;border-radius:14px;font-size:1.1rem;font-family:'Fredoka One',cursive;cursor:pointer;transition:transform .15s;}
+.btn-login:hover{transform:scale(1.02);}
+.login-err{color:var(--danger);font-size:.9rem;margin-top:.75rem;display:none;}
+.admin-hint{margin-top:1.2rem;font-size:.82rem;color:var(--muted);cursor:pointer;text-decoration:underline;}
+
+/* ADMIN */
+#adminScreen{background:#F0F4FF;}
+#adminScreen.active{display:flex;flex-direction:column;}
+.admin-hdr{background:#1A237E;color:#fff;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+.admin-hdr h1{font-family:'Fredoka One',cursive;font-size:1.5rem;}
+.admin-body{padding:2rem;max-width:960px;margin:0 auto;width:100%;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;}
+.stat-box{background:#fff;border-radius:16px;padding:1rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.stat-num{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--navy);}
+.stat-lbl{font-size:.78rem;color:var(--muted);}
+.admin-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:620px){.admin-cols,.stats-grid{grid-template-columns:1fr;}}
+.admin-card{background:#fff;border-radius:20px;padding:1.5rem;box-shadow:0 4px 16px rgba(0,0,0,.07);}
+.admin-card h3{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--navy);margin-bottom:1rem;}
+.student-list{list-style:none;max-height:340px;overflow-y:auto;}
+.student-item{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #EEF2FF;}
+.student-item:last-child{border-bottom:none;}
+.s-badge{font-size:.75rem;background:#E8EAF6;color:#3949AB;padding:2px 8px;border-radius:20px;}
+.s-prog{font-size:.72rem;color:var(--success);}
+.btn-del{background:#FFEBEE;color:#C62828;border:none;border-radius:8px;padding:4px 10px;font-size:.8rem;cursor:pointer;font-family:'Nunito',sans-serif;}
+.btn-del:hover{background:#FFCDD2;}
+.add-form{display:flex;flex-direction:column;gap:.75rem;}
+.add-form input{padding:.7rem 1rem;border:2px solid #E3E8FF;border-radius:12px;font-size:.95rem;font-family:'Nunito',sans-serif;outline:none;}
+.add-form input:focus{border-color:var(--sky);}
+.btn-add{padding:.75rem;background:#1A237E;color:#fff;border:none;border-radius:12px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;}
+.btn-add:hover{background:#283593;}
+.export-btn{width:100%;margin-top:.75rem;padding:.6rem;background:#E8EAF6;color:#3949AB;border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:.9rem;cursor:pointer;}
+.export-btn:hover{background:#C5CAE9;}
+.btn-logout-admin{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:.4rem 1rem;font-family:'Nunito',sans-serif;font-size:.9rem;cursor:pointer;}
+
+/* TOP NAV */
+#appScreen{background:var(--cream);}
+#appScreen.active{display:flex;flex-direction:column;}
+.top-nav{background:#1A237E;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.nav-logo{font-family:'Fredoka One',cursive;font-size:1.4rem;color:#FFD54F;}
+.nav-tabs{display:flex;gap:.25rem;}
+.nav-tab{padding:.4rem 1rem;border-radius:10px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.7);background:transparent;transition:all .2s;}
+.nav-tab:hover,.nav-tab.active{background:rgba(255,255,255,.2);color:#fff;}
+.nav-user{color:rgba(255,255,255,.85);font-size:.85rem;display:flex;align-items:center;gap:.75rem;}
+.btn-logout{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:8px;padding:.3rem .75rem;font-size:.8rem;cursor:pointer;font-family:'Nunito',sans-serif;}
+.btn-logout:hover{background:rgba(255,255,255,.25);}
+
+/* TAB PAGES */
+.tab-page{display:none;}
+#tab-arena{height:calc(100vh - 60px);overflow:hidden;position:relative;}
+.tab-page.active{display:block;}
+#tab-arena.active{display:flex!important;flex-direction:column;}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,#1A237E,#283593);color:#fff;padding:3rem 2rem;text-align:center;}
+.home-hero h1{font-family:'Fredoka One',cursive;font-size:2.8rem;margin-bottom:.5rem;}
+.home-hero p{font-size:1.1rem;opacity:.85;}
+.welcome-name{color:var(--sun);}
+.home-body{max-width:940px;margin:0 auto;padding:2rem;}
+.section-title{font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--navy);margin-bottom:1rem;}
+.big-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin-bottom:2rem;}
+.big-card{border-radius:20px;padding:1.5rem;text-align:center;cursor:pointer;transition:transform .2s;box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.big-card:hover{transform:translateY(-4px);}
+.big-card .icon{font-size:2.8rem;margin-bottom:.5rem;}
+.big-card h3{font-family:'Fredoka One',cursive;font-size:1.1rem;margin-bottom:.25rem;}
+.big-card p{font-size:.82rem;opacity:.85;}
+.card-blue{background:linear-gradient(135deg,#1565C0,#1976D2);color:#fff;}
+.card-green{background:linear-gradient(135deg,#2E7D32,#388E3C);color:#fff;}
+.card-orange{background:linear-gradient(135deg,#E65100,#F4511E);color:#fff;}
+.progress-section{background:#fff;border-radius:20px;padding:1.5rem;box-shadow:0 4px 16px rgba(0,0,0,.07);}
+.prog-bar-wrap{background:#EEF2FF;border-radius:99px;height:16px;overflow:hidden;margin-top:.5rem;}
+.prog-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#1A237E,#42A5F5);transition:width .6s;}
+.fun-fact{background:linear-gradient(135deg,#FF6F00,#FFD54F);border-radius:20px;padding:1.5rem;margin-top:1.5rem;color:#fff;}
+.fun-fact h3{font-family:'Fredoka One',cursive;margin-bottom:.4rem;}
+.badge-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem;}
+.badge{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:#fff;border-radius:16px;padding:.75rem;border:2px solid #EEF2FF;min-width:80px;text-align:center;}
+.badge .b-icon{font-size:2rem;}
+.badge .b-name{font-size:.7rem;color:var(--muted);font-weight:700;}
+.badge.unlocked{border-color:#FFD54F;background:#FFFDE7;}
+.badge.locked{opacity:.35;filter:grayscale(1);}
+
+/* LEARN */
+.learn-layout{display:flex;min-height:calc(100vh - 60px);}
+.learn-sidebar{width:250px;background:#1A237E;padding:1.5rem 1rem;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;flex-shrink:0;}
+.sidebar-section{margin-bottom:1.5rem;}
+.sidebar-label{font-size:.7rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;padding-left:.5rem;}
+.sidebar-item{display:block;padding:.5rem .75rem;border-radius:10px;color:rgba(255,255,255,.72);font-size:.88rem;cursor:pointer;transition:all .15s;margin-bottom:2px;font-weight:600;}
+.sidebar-item:hover,.sidebar-item.active{background:rgba(255,255,255,.18);color:#fff;}
+.learn-content{flex:1;padding:2rem;max-width:800px;overflow-y:auto;}
+.lesson-card{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.07);margin-bottom:1.5rem;}
+.lesson-title{font-family:'Fredoka One',cursive;font-size:1.7rem;color:var(--navy);margin-bottom:.5rem;}
+.lesson-intro{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem;line-height:1.7;}
+.analogy-box{background:#FFF8E1;border-left:4px solid var(--sun);border-radius:0 12px 12px 0;padding:1rem 1.2rem;margin-bottom:1.2rem;}
+.analogy-box strong{color:#E65100;}
+.code-block{background:#1A1A2E;color:#E0E0E0;border-radius:14px;padding:1.2rem 1.4rem;font-family:monospace;font-size:.92rem;line-height:1.75;overflow-x:auto;margin:1rem 0;white-space:pre;}
+.kw{color:#82AAFF;}.str{color:#C3E88D;}.num{color:#F78C6C;}.cmt{color:#607D8B;}.fn{color:#FFCB6B;}.op{color:#89DDFF;}
+.tip-box{background:#E8F5E9;border-left:4px solid #43A047;border-radius:0 12px 12px 0;padding:1rem 1.2rem;margin:1rem 0;}
+.tip-box strong{color:#1B5E20;}
+.warn-box{background:#FFF3E0;border-left:4px solid #F57C00;border-radius:0 12px 12px 0;padding:1rem 1.2rem;margin:1rem 0;}
+.warn-box strong{color:#E65100;}
+
+/* QUIZ */
+.quiz-section{background:#EDE7F6;border-radius:16px;padding:1.4rem;margin-top:1.2rem;}
+.quiz-section h4{font-family:'Fredoka One',cursive;color:#4527A0;font-size:1.1rem;margin-bottom:1rem;}
+.quiz-q{margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid #D1C4E9;}
+.quiz-q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.quiz-q p{font-size:.92rem;color:#311B92;margin-bottom:.6rem;font-weight:700;}
+.quiz-q .qcode{background:#1A1A2E;color:#E0E0E0;border-radius:10px;padding:.75rem 1rem;font-family:monospace;font-size:.85rem;margin-bottom:.6rem;white-space:pre;}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:.5rem;}
+.qopt{padding:.45rem 1rem;border:2px solid #D1C4E9;border-radius:10px;background:#fff;font-family:'Nunito',sans-serif;font-size:.88rem;cursor:pointer;transition:all .15s;}
+.qopt:hover{border-color:#7E57C2;background:#F3E5F5;}
+.qopt.correct{border-color:#43A047;background:#E8F5E9;color:#1B5E20;font-weight:700;}
+.qopt.wrong{border-color:#E53935;background:#FFEBEE;color:#B71C1C;}
+
+.lesson-nav{display:flex;gap:1rem;margin-top:1.5rem;}
+.btn-nav{padding:.7rem 1.5rem;border-radius:12px;border:none;cursor:pointer;font-family:'Fredoka One',cursive;font-size:1rem;transition:transform .15s;}
+.btn-nav:hover{transform:scale(1.03);}
+.btn-prev{background:#EEF2FF;color:#3949AB;}
+.btn-next{background:linear-gradient(135deg,#1A237E,#1976D2);color:#fff;}
+
+/* ARENA */
+#tab-arena{height:calc(100vh - 60px);overflow:hidden;display:none;flex-direction:column;}
+#tab-arena.active{display:flex;}
+
+/* DRAWER OVERLAY */
+.drawer-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(10,15,40,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;}
+.drawer-overlay.open{opacity:1;pointer-events:all;}
+
+/* CHALLENGE DRAWER — slides in from left */
+.challenge-drawer{position:absolute;top:0;left:0;height:100%;width:300px;background:#fff;z-index:100;
+  display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  box-shadow:4px 0 24px rgba(0,0,0,.15);overflow:hidden;}
+.challenge-drawer.open{transform:translateX(0);}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;
+  background:#1A237E;color:#fff;flex-shrink:0;}
+.drawer-header h3{font-family:'Fredoka One',cursive;font-size:1.05rem;margin:0;}
+.drawer-close{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:8px;
+  padding:.3rem .7rem;font-size:1.1rem;cursor:pointer;line-height:1;}
+.drawer-close:hover{background:rgba(255,255,255,.28);}
+.drawer-search-wrap{padding:.75rem;border-bottom:1.5px solid #EEF2FF;flex-shrink:0;}
+.prob-search{width:100%;padding:.5rem .85rem;border:1.5px solid #E3E8FF;border-radius:10px;
+  font-size:.84rem;font-family:'Nunito',sans-serif;outline:none;background:#F8F9FF;}
+.prob-search:focus{border-color:#7986CB;}
+.drawer-filters{display:flex;gap:.3rem;padding:.5rem .75rem;border-bottom:1.5px solid #EEF2FF;flex-wrap:wrap;flex-shrink:0;}
+.filt-btn{padding:.22rem .6rem;border-radius:20px;border:1.5px solid #E3E8FF;background:#fff;
+  font-size:.73rem;font-family:'Nunito',sans-serif;cursor:pointer;font-weight:700;color:var(--muted);transition:all .15s;}
+.filt-btn:hover{border-color:#9FA8DA;color:var(--navy);}
+.filt-btn.active{background:#1A237E;color:#fff;border-color:#1A237E;}
+.drawer-stats{display:flex;gap:.5rem;padding:.45rem .75rem;background:#F8F9FF;border-bottom:1.5px solid #EEF2FF;flex-shrink:0;}
+.dstat{flex:1;text-align:center;font-size:.72rem;color:var(--muted);}
+.dstat strong{display:block;font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--navy);}
+.prob-list-wrap{flex:1;overflow-y:auto;padding:.5rem;}
+.prob-list{list-style:none;}
+.prob-item{padding:.55rem .75rem;border-radius:10px;cursor:pointer;margin-bottom:3px;
+  border:1.5px solid transparent;transition:all .15s;display:flex;align-items:center;gap:.5rem;}
+.prob-item:hover{background:#F0F4FF;border-color:#C5CAE9;}
+.prob-item.selected{background:#E8EAF6;border-color:#5C6BC0;}
+.pi-icon{font-size:.95rem;flex-shrink:0;width:18px;text-align:center;}
+.pi-info{flex:1;min-width:0;}
+.pi-name{font-weight:700;font-size:.83rem;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pi-meta{display:flex;align-items:center;gap:.35rem;margin-top:2px;}
+.prob-diff{font-size:.67rem;padding:1px 6px;border-radius:20px;font-weight:700;flex-shrink:0;}
+.diff-easy{background:#E8F5E9;color:#2E7D32;}
+.diff-medium{background:#FFF8E1;color:#E65100;}
+.diff-hard{background:#FFEBEE;color:#C62828;}
+.pi-topic{font-size:.67rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pi-check{font-size:.8rem;flex-shrink:0;}
+
+/* MAIN 3-COLUMN LAYOUT */
+.arena-body{flex:1;display:flex;overflow:hidden;position:relative;}
+
+/* LEFT COLUMN — problem description panel */
+.prob-desc-col{width:310px;display:flex;flex-direction:column;border-right:1.5px solid #E8EDF8;
+  background:#fff;overflow-y:auto;flex-shrink:0;}
+.pdc-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;text-align:center;padding:2rem;color:var(--muted);}
+.pdc-empty .empty-icon{font-size:3rem;margin-bottom:.75rem;opacity:.4;}
+.pdc-empty p{font-size:.9rem;line-height:1.5;}
+.pdc-open-btn{margin-top:1rem;padding:.6rem 1.2rem;background:#1A237E;color:#fff;border:none;
+  border-radius:10px;font-family:'Fredoka One',cursive;font-size:.9rem;cursor:pointer;}
+.pdc-open-btn:hover{background:#283593;}
+
+/* Problem header */
+.pdc-header{padding:1rem 1.1rem .75rem;border-bottom:1.5px solid #EEF2FF;flex-shrink:0;}
+.pdc-num{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem;}
+.pdc-title{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--navy);line-height:1.25;margin-bottom:.4rem;}
+.pdc-badges{display:flex;gap:.35rem;flex-wrap:wrap;}
+.pdc-badge{font-size:.68rem;padding:2px 8px;border-radius:20px;font-weight:700;}
+.pdc-badge.diff-easy{background:#E8F5E9;color:#2E7D32;}
+.pdc-badge.diff-medium{background:#FFF8E1;color:#E65100;}
+.pdc-badge.diff-hard{background:#FFEBEE;color:#C62828;}
+.pdc-badge.topic{background:#EEF2FF;color:#3949AB;}
+.pdc-badge.solved{background:#E8F5E9;color:#1B5E20;}
+
+/* Problem body sections */
+.pdc-section{padding:.85rem 1.1rem;border-bottom:1.5px solid #EEF2FF;}
+.pdc-section:last-child{border-bottom:none;}
+.pdc-section-label{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);margin-bottom:.4rem;display:flex;align-items:center;gap:.3rem;}
+.pdc-desc{font-size:.875rem;color:#37474F;line-height:1.7;white-space:pre-line;}
+.pdc-sample{background:#F8F9FF;border:1.5px solid #E3E8FF;border-radius:10px;padding:.6rem .85rem;}
+.pdc-sample code{font-family:'Courier New',monospace;font-size:.82rem;color:#1A237E;white-space:pre-wrap;display:block;}
+.concept-pill-row{display:flex;flex-wrap:wrap;gap:.35rem;}
+.cpill{padding:.28rem .7rem;border-radius:20px;background:#EDE7F6;color:#4527A0;
+  font-size:.72rem;font-weight:700;border:1px solid #D1C4E9;}
+
+/* Attempt tracker */
+.attempt-tracker{display:flex;align-items:center;gap:.5rem;}
+.att-dot{width:11px;height:11px;border-radius:50%;background:#E3E8FF;transition:background .3s;}
+.att-dot.used{background:#EF9A9A;}
+.att-dot.ok{background:#A5D6A7;}
+.att-label{font-size:.72rem;color:var(--muted);}
+
+/* RIGHT COLUMN — editor + output */
+.editor-col{flex:1;display:flex;flex-direction:column;min-width:0;background:#fff;}
+
+/* Top toolbar */
+.editor-toolbar{display:flex;align-items:center;justify-content:space-between;
+  padding:.5rem 1rem;background:#12122A;border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0;}
+.etb-left{display:flex;align-items:center;gap:.6rem;}
+.etb-drawer-btn{display:flex;align-items:center;gap:.4rem;padding:.3rem .75rem;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .15s;}
+.etb-drawer-btn:hover{background:rgba(255,255,255,.18);color:#fff;}
+.lang-badge{font-size:.72rem;background:rgba(255,255,255,.08);color:#FFCB6B;
+  padding:2px 10px;border-radius:20px;font-family:monospace;font-weight:700;}
+.etb-right{display:flex;align-items:center;gap:.5rem;}
+.etb-btn{padding:.28rem .65rem;background:rgba(255,255,255,.07);color:rgba(255,255,255,.65);
+  border:none;border-radius:7px;font-size:.74rem;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .15s;}
+.etb-btn:hover{background:rgba(255,255,255,.14);color:#fff;}
+.etb-solution-btn{background:rgba(237,231,246,.15)!important;color:#CE93D8!important;border:1px solid rgba(206,147,216,.3)!important;}
+.etb-solution-btn:hover{background:rgba(237,231,246,.28)!important;color:#E1BEE7!important;}
+#pyStatusBadge{font-size:.72rem;padding:.2rem .6rem;border-radius:20px;
+  background:#1B5E2044;color:#A5D6A7;font-weight:700;white-space:nowrap;}
+#pyStatusBadge.loading{background:#E6500022;color:#FFCC80;}
+#pyStatusBadge.error{background:#C6282844;color:#EF9A9A;}
+
+/* Code editor */
+#codeEditor{flex:1;width:100%;font-family:'Courier New',monospace;font-size:.92rem;
+  background:#1A1A2E;color:#E0E0E0;border:none;padding:1rem 1.1rem;outline:none;
+  resize:none;line-height:1.8;tab-size:4;min-height:0;}
+
+/* Feedback strip */
+.feedback-strip{padding:.55rem 1rem;font-size:.85rem;font-weight:700;display:none;
+  align-items:center;gap:.5rem;flex-shrink:0;}
+.feedback-strip.show{display:flex;}
+.fs-correct{background:#E8F5E9;color:#1B5E20;border-top:2px solid #C8E6C9;}
+.fs-wrong{background:#FFEBEE;color:#B71C1C;border-top:2px solid #FFCDD2;}
+.fs-hint{background:#FFF8E1;color:#BF6000;border-top:2px solid #FFE082;font-weight:400;}
+
+/* Solution panel */
+.solution-strip{background:#F3E5F5;border-top:2px solid #CE93D8;padding:.75rem 1rem;display:none;flex-shrink:0;}
+.solution-strip.open{display:block;}
+.solution-strip-title{font-family:'Fredoka One',cursive;color:#6A1B9A;font-size:.88rem;margin-bottom:.4rem;}
+.solution-code{background:#1A1A2E;color:#C3E88D;border-radius:10px;padding:.75rem 1rem;
+  font-family:'Courier New',monospace;font-size:.82rem;white-space:pre-wrap;line-height:1.65;max-height:160px;overflow-y:auto;}
+
+/* Bottom bar: output + action buttons */
+.editor-bottom{display:flex;border-top:1.5px solid #E8EDF8;flex-shrink:0;height:180px;}
+.output-zone{flex:1;display:flex;flex-direction:column;overflow:hidden;border-right:1.5px solid #E8EDF8;}
+.output-bar{display:flex;align-items:center;justify-content:space-between;
+  padding:.35rem .9rem;background:#F8F9FF;border-bottom:1px solid #E8EDF8;flex-shrink:0;}
+.output-bar-title{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.output-bar-clear{font-size:.72rem;color:#BDBDBD;cursor:pointer;background:none;border:none;font-family:'Nunito',sans-serif;}
+.output-bar-clear:hover{color:var(--navy);}
+.output-scroll{flex:1;overflow-y:auto;padding:.7rem .9rem;background:#0F0F1E;}
+#outputBox{font-family:'Courier New',monospace;font-size:.86rem;color:#C3E88D;white-space:pre-wrap;line-height:1.65;}
+#outputBox.err{color:#EF9A9A;}
+#outputBox.ok{color:#A5D6A7;}
+
+/* Action buttons column */
+.action-col{width:140px;display:flex;flex-direction:column;gap:.5rem;padding:.75rem;
+  background:#FAFBFF;justify-content:flex-start;flex-shrink:0;}
+.action-btn{width:100%;padding:.65rem .4rem;border:none;border-radius:11px;font-family:'Fredoka One',cursive;
+  font-size:.92rem;cursor:pointer;transition:transform .12s,opacity .15s;display:flex;align-items:center;
+  justify-content:center;gap:.35rem;}
+.action-btn:hover:not(:disabled){transform:scale(1.03);}
+.action-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-run-a{background:linear-gradient(135deg,#2E7D32,#43A047);color:#fff;}
+.btn-submit-a{background:linear-gradient(135deg,#1A237E,#3949AB);color:#fff;}
+.action-sep{height:1px;background:#E8EDF8;margin:.1rem 0;}
+.btn-hint-a{background:#FFF8E1;color:#BF6000;border:1.5px solid #FFE082;font-size:.83rem;padding:.5rem .4rem;}
+.btn-reset-a{background:#F5F5F5;color:var(--muted);border:1.5px solid #ECEFF1;font-size:.83rem;padding:.5rem .4rem;}
+.btn-solution-a{background:#EDE7F6;color:#6A1B9A;border:1.5px solid #CE93D8;font-size:.78rem;
+  padding:.45rem .4rem;display:none;}
+.btn-solution-a.visible{display:flex;}
+
+/* scrollbars */
+.prob-list-wrap::-webkit-scrollbar,.prob-desc-col::-webkit-scrollbar,.output-scroll::-webkit-scrollbar,.solution-code::-webkit-scrollbar{width:4px;}
+.prob-list-wrap::-webkit-scrollbar-thumb{background:#C5CAE9;border-radius:99px;}
+.prob-desc-col::-webkit-scrollbar-thumb{background:#C5CAE9;border-radius:99px;}
+.output-scroll::-webkit-scrollbar-thumb,.solution-code::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:99px;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:24px;padding:2rem;max-width:420px;width:90%;text-align:center;animation:popIn .3s ease;}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h2{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--navy);margin-bottom:.5rem;}
+.modal p{color:var(--muted);margin-bottom:1.5rem;}
+.btn-modal{padding:.75rem 2rem;background:#1A237E;color:#fff;border:none;border-radius:12px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;}
+.confetti-piece{position:fixed;top:-20px;pointer-events:none;z-index:9999;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.learn-sidebar::-webkit-scrollbar,.prob-panel::-webkit-scrollbar{width:4px;}
+.learn-sidebar::-webkit-scrollbar-thumb,.prob-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="screen active">
+  <div class="login-card">
+    <span class="snake-logo">🐍</span>
+    <div class="login-title">PyQuest</div>
+    <div class="login-sub">Your epic Python adventure starts here! 🚀</div>
+    <input class="login-input" id="loginId" type="text" placeholder="Student ID (e.g. PQ001)" autocomplete="off">
+    <input class="login-input" id="loginPass" type="password" placeholder="Password">
+    <button class="btn-login" onclick="doLogin()">Let's Go! 🎮</button>
+    <div class="login-err" id="loginErr" style="display: none;">❌ Wrong ID or password. Try again!</div>
+    <div class="admin-hint" onclick="showAdminHint()">Admin login →</div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminScreen" class="screen">
+  <div class="admin-hdr">
+    <h1>🛠️ PyQuest Admin Panel</h1>
+    <button class="btn-logout-admin" onclick="adminLogout()">Logout</button>
+  </div>
+  <div class="admin-body">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num" id="statTotal">1</div><div class="stat-lbl">Total Students</div></div>
+      <div class="stat-box"><div class="stat-num" id="statRevenue">₹500</div><div class="stat-lbl">Revenue (₹500/student)</div></div>
+      <div class="stat-box"><div class="stat-num" id="statProblems">55</div><div class="stat-lbl">Total Problems</div></div>
+    </div>
+    <div class="admin-cols">
+      <div class="admin-card">
+        <h3>👥 Student Accounts</h3>
+        <ul class="student-list" id="studentList"><li class="student-item"><div><div style="font-weight:700;font-size:.9rem">Raj</div><span class="s-badge">PQ002</span></div><button class="btn-del" onclick="deleteStudent(0)">Remove</button></li></ul>
+        <button class="export-btn" onclick="exportStudents()">⬇️ Export as CSV</button>
+      </div>
+      <div class="admin-card">
+        <h3>➕ Add New Student</h3>
+        <div class="add-form">
+          <input id="newName" placeholder="Full Name" type="text">
+          <input id="newId" placeholder="Student ID (e.g. PQ010)" type="text">
+          <input id="newPass" placeholder="Password" type="text">
+          <button class="btn-add" onclick="addStudent()">Add Student 🎉</button>
+        </div>
+        <div class="login-err" id="addErr" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" class="screen">
+  <nav class="top-nav">
+    <div class="nav-logo">🐍 PyQuest</div>
+    <div class="nav-tabs">
+      <button class="nav-tab" onclick="showTab(&#39;home&#39;)">🏠 Home</button>
+      <button class="nav-tab" onclick="showTab(&#39;learn&#39;)">📚 Learn</button>
+      <button class="nav-tab active" onclick="showTab(&#39;arena&#39;)">⚔️ Arena</button>
+    </div>
+    <div class="nav-user">
+      <span id="navName">👤 Raj</span>
+      <button class="btn-logout" onclick="doLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="tab-home" class="tab-page">
+    <div class="home-hero">
+      <h1>Hey, <span class="welcome-name" id="heroName">Raj 👋</span>! 🌟</h1>
+      <p>Ready to write some Python today? Let's go! 🐍</p>
+    </div>
+    <div class="home-body">
+      <div class="big-cards">
+        <div class="big-card card-blue" onclick="showTab(&#39;learn&#39;)">
+          <div class="icon">📚</div><h3>Learn Hub</h3>
+          <p>Lessons &amp; docs to understand Python</p>
+        </div>
+        <div class="big-card card-green" onclick="showTab(&#39;arena&#39;)">
+          <div class="icon">⚔️</div><h3>Code Arena</h3>
+          <p>55 Python problems to solve &amp; earn badges</p>
+        </div>
+        <div class="big-card card-orange" onclick="scrollToBadges()">
+          <div class="icon">🏆</div><h3>My Badges</h3>
+          <p>Check out your trophies!</p>
+        </div>
+      </div>
+      <div class="progress-section">
+        <div class="section-title">🎯 Your Progress</div>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:.5rem">Problems solved: <strong id="progNum">0</strong> / 55</p>
+        <div class="prog-bar-wrap"><div class="prog-bar" id="progBar" style="width: 0%;"></div></div>
+      </div>
+      <div class="fun-fact" style="margin-top:1.5rem">
+        <h3>🐍 Python Fun Fact!</h3>
+        <p id="funFact" style="font-size:.95rem;line-height:1.6;">Spotify uses Python to suggest songs! 🎵</p>
+      </div>
+      <div id="badges-section" style="margin-top:1.5rem">
+        <div class="section-title">🏆 Your Badges</div>
+        <div class="badge-row" id="badgeRow"><div class="badge locked" title="First Code"><div class="b-icon">🌱</div><div class="b-name">First Code</div></div><div class="badge locked" title="10 Solved"><div class="b-icon">🔟</div><div class="b-name">10 Solved</div></div><div class="badge locked" title="20 Solved"><div class="b-icon">🔥</div><div class="b-name">20 Solved</div></div><div class="badge locked" title="30 Solved"><div class="b-icon">⚡</div><div class="b-name">30 Solved</div></div><div class="badge locked" title="40 Solved"><div class="b-icon">💎</div><div class="b-name">40 Solved</div></div><div class="badge locked" title="PyMaster!"><div class="b-icon">👑</div><div class="b-name">PyMaster!</div></div><div class="badge locked" title="Easy King"><div class="b-icon">🌟</div><div class="b-name">Easy King</div></div><div class="badge locked" title="Hard Mode"><div class="b-icon">💪</div><div class="b-name">Hard Mode</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEARN -->
+  <div id="tab-learn" class="tab-page">
+    <div class="learn-layout">
+      <div class="learn-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">🌱 Zero to Python</div>
+          <div class="sidebar-item active" onclick="loadLesson(0)">🐍 What is Python?</div>
+          <div class="sidebar-item" onclick="loadLesson(1)">🖨️ print() — First Command</div>
+          <div class="sidebar-item" onclick="loadLesson(2)">💬 Comments</div>
+          <div class="sidebar-item" onclick="loadLesson(3)">🗃️ Variables</div>
+          <div class="sidebar-item" onclick="loadLesson(4)">🔢 Data Types</div>
+          <div class="sidebar-item" onclick="loadLesson(5)">➕ Operators &amp; Maths</div>
+          <div class="sidebar-item" onclick="loadLesson(6)">🔤 Strings</div>
+          <div class="sidebar-item" onclick="loadLesson(7)">✅ Booleans &amp; Comparisons</div>
+          <div class="sidebar-item" onclick="loadLesson(8)">⌨️ User Input</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">🔀 Control Flow</div>
+          <div class="sidebar-item" onclick="loadLesson(9)">🔀 if / elif / else</div>
+          <div class="sidebar-item" onclick="loadLesson(10)">🔁 for Loops</div>
+          <div class="sidebar-item" onclick="loadLesson(11)">🔄 while, break &amp; continue</div>
+          <div class="sidebar-item" onclick="loadLesson(17)">🌀 Nested Loops &amp; Patterns</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">📦 Data Structures</div>
+          <div class="sidebar-item" onclick="loadLesson(12)">📋 Lists — Complete Guide</div>
+          <div class="sidebar-item" onclick="loadLesson(13)">🗺️ Dictionaries</div>
+          <div class="sidebar-item" onclick="loadLesson(14)">📚 Tuples &amp; Sets</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">⚙️ Functions &amp; Modules</div>
+          <div class="sidebar-item" onclick="loadLesson(15)">⚙️ Functions</div>
+          <div class="sidebar-item" onclick="loadLesson(16)">🎲 random &amp; math</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">🌍 Python in the World</div>
+          <div class="sidebar-item" onclick="loadLesson(18)">🌍 Python in Real Life</div>
+        </div>
+      </div>
+      <div class="learn-content" id="learnContent"><div class="lesson-card"><div class="lesson-title">🐍 What is Python?</div><div class="analogy-box"><strong>🧠 Think of it like this:</strong> A computer is incredibly powerful but completely dumb — it only does exactly what it is told. Python is how we give it friendly instructions that read almost like English!</div><p class="lesson-intro">Python was created by <strong>Guido van Rossum</strong> in 1991, named after the comedy show Monty Python's Flying Circus — not a snake! It is the <strong>#1 most popular language</strong> in the world for students and professionals alike.</p><div class="tip-box"><strong>🌍 Python powers:</strong> ChatGPT &amp; AI • Instagram • NASA &amp; SpaceX • Spotify • YouTube • Medical scan analysis</div><div class="analogy-box"><strong>🔤 Compare Hello World:</strong><br>Java: <code>System.out.println("Hello");</code><br>C++: <code>std::cout &lt;&lt; "Hello";</code><br>Python: <code>print("Hello")</code><br><br>Python wins on simplicity every time!</div><div class="tip-box"><strong>💡 Key facts:</strong><br>• Files end in <code>.py</code> &nbsp;• Completely FREE &nbsp;• Runs everywhere &nbsp;• PyQuest runs it in your browser!</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. Who created Python?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Bill Gates</button><button class="qopt" onclick="qa(this,true)">Guido van Rossum</button><button class="qopt" onclick="qa(this,false)">Elon Musk</button></div></div><div class="quiz-q"><p>2. Python was named after...</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">A snake</button><button class="qopt" onclick="qa(this,true)">A comedy TV show</button><button class="qopt" onclick="qa(this,false)">A scientist</button></div></div><div class="quiz-q"><p>3. Python files end in...</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">.txt</button><button class="qopt" onclick="qa(this,false)">.java</button><button class="qopt" onclick="qa(this,true)">.py</button></div></div></div><div class="lesson-nav"> <button class="btn-nav btn-next" onclick="loadLesson(1)">Next Lesson →</button></div></div></div>
+    </div>
+  </div>
+
+<!-- ARENA -->
+  <div id="tab-arena" class="tab-page active">
+
+    <!-- CHALLENGE DRAWER (slides in from left) -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <div class="challenge-drawer" id="challengeDrawer">
+      <div class="drawer-header">
+        <h3>🗡️ 55 Challenges</h3>
+        <button class="drawer-close" onclick="closeDrawer()" title="Close">✕</button>
+      </div>
+      <div class="drawer-search-wrap">
+        <input class="prob-search" type="text" id="probSearch" placeholder="🔍 Search by name or topic…" oninput="filterProbs()">
+      </div>
+      <div class="drawer-filters">
+        <button class="filt-btn active" onclick="setFilter(&#39;all&#39;,this)">All</button>
+        <button class="filt-btn" onclick="setFilter(&#39;easy&#39;,this)">🟢 Easy</button>
+        <button class="filt-btn" onclick="setFilter(&#39;medium&#39;,this)">🟡 Medium</button>
+        <button class="filt-btn" onclick="setFilter(&#39;hard&#39;,this)">🔴 Hard</button>
+      </div>
+      <div class="drawer-stats">
+        <div class="dstat"><strong id="dstatSolved">0</strong>Solved</div>
+        <div class="dstat"><strong>55</strong>Total</div>
+        <div class="dstat"><strong id="dstatPct">0%</strong>Done</div>
+      </div>
+      <div class="prob-list-wrap">
+        <ul class="prob-list" id="probList"><li class="prob-item selected" onclick="selectProblem(&#39;p01&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">👋 Hello, World!</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">print()</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p02&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 Print Numbers 1–10</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p03&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">➕ Add Two Numbers</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Variables &amp; Math</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p04&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🌡️ Celsius to Fahrenheit</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Variables &amp; Math</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p05&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">📐 Area of Rectangle</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Math</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p06&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔤 Shout Your Name</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p07&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">⭐ Star Line</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p08&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🎯 Even or Odd</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">If / Else</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p09&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">📊 Biggest of Two</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">If / Else</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p10&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔁 Count Down!</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p11&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">⭐ Star Triangle</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p12&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 FizzBuzz</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Loops &amp; Conditions</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p13&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">➕ Sum of 1–100</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p14&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔤 Word Counter</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p15&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔄 Reverse a String</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p16&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">📋 List Sum</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Lists</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p17&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 Multiplication Table of 5</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p18&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">📏 String Length</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p19&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 Squares 1–10</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p20&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🎲 Guess My Number</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Random</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p21&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🌡️ Fahrenheit to Celsius</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Math</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p22&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">📋 Biggest in List</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Lists</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p23&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">📋 Sort a List</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Lists</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p24&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔤 Count Vowels</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Strings &amp; Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p25&#39;)">
+          <span class="pi-icon">🟢</span>
+          <div class="pi-info">
+            <div class="pi-name">🔄 Palindrome Check</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-easy">easy</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p26&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">📊 Average of a List</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Lists &amp; Math</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p27&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🌟 Number Pattern</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Nested Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p28&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">💰 Simple Interest</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Math &amp; Functions</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p29&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 Fibonacci Sequence</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p30&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🎯 Prime Number Check</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Loops &amp; Conditions</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p31&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 Factorial</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p32&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🗺️ Dictionary Lookup</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Dictionaries</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p33&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">📋 Remove Duplicates</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Lists &amp; Sets</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p34&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🔤 Title Case</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p35&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">📐 Right Triangle</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Nested Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p36&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🎲 Dice Simulator</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Random</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p37&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">⚙️ Greet Function</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Functions</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p38&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 Count Digits</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Strings &amp; Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p39&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">📋 List Reversal</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Lists</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p40&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">💡 Power Function</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Functions &amp; Math</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p41&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">📊 Grade Calculator</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">If / Elif / Else</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p42&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🔤 Anagram Check</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p43&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">📋 Second Largest</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Lists</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p44&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">🔁 String Palindrome Words</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Loops &amp; Strings</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p45&#39;)">
+          <span class="pi-icon">🟡</span>
+          <div class="pi-info">
+            <div class="pi-name">📐 Circle Area</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-medium">medium</span>
+              <span class="pi-topic">Math Module</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p46&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 All Primes to 50</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Loops &amp; Logic</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p47&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">📊 Bubble Sort</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Algorithms</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p48&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">🌟 Pascal Triangle</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Nested Loops &amp; Lists</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p49&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">🔄 Caesar Cipher</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Strings &amp; Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p50&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">🎯 Number to Words</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Dictionaries &amp; Logic</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p51&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">📊 Frequency Counter</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Dictionaries</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p52&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">🔢 Binary Conversion</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Math &amp; Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p53&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">🌀 Spiral Number Print</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Nested Loops</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p54&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">📦 Matrix Addition</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Nested Lists</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li><li class="prob-item" onclick="selectProblem(&#39;p55&#39;)">
+          <span class="pi-icon">🔴</span>
+          <div class="pi-info">
+            <div class="pi-name">🔐 Password Strength</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-hard">hard</span>
+              <span class="pi-topic">Strings &amp; Logic</span>
+            </div>
+          </div>
+          <span class="pi-check"></span>
+        </li></ul>
+      </div>
+    </div>
+
+    <!-- MAIN ARENA BODY -->
+    <div class="arena-body">
+
+      <!-- LEFT: problem description panel -->
+      <div class="prob-desc-col" id="probDescCol">
+    <div class="pdc-header">
+      <div class="pdc-num">Challenge 1 of 55</div>
+      <div class="pdc-title">👋 Hello, World!</div>
+      <div class="pdc-badges">
+        <span class="pdc-badge diff-easy">easy</span>
+        <span class="pdc-badge topic">📌 print()</span>
+        
+      </div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">📋 Task</div>
+      <div class="pdc-desc">Print the text: Hello, World!
+
+This is every programmer's first program!</div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">✅ Expected Output</div>
+      <div class="pdc-sample"><code>Hello, World!</code></div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">🧠 Concepts Used</div>
+      <div class="concept-pill-row"><span class="cpill">print()</span><span class="cpill">Strings</span></div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">🎯 Attempts</div>
+      <div class="attempt-tracker">
+        <div class="att-dot" id="attDot1"></div><div class="att-dot" id="attDot2"></div><div class="att-dot" id="attDot3"></div>
+        <span class="att-label">3 attempts left before solution unlocks</span>
+      </div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">💡 Hint (click the Hint button to reveal)</div>
+      <div style="font-size:.82rem;color:var(--muted);font-style:italic">Hint is hidden — try first!</div>
+    </div>
+  </div>
+
+      <!-- RIGHT: editor + output -->
+      <div class="editor-col">
+
+        <!-- Toolbar -->
+        <div class="editor-toolbar">
+          <div class="etb-left">
+            <button class="etb-drawer-btn" onclick="openDrawer()">☰ Challenges</button>
+            <span class="lang-badge">Python 3</span>
+          </div>
+          <div class="etb-right">
+            <button class="etb-btn" onclick="resetCode()">↺ Reset</button>
+            <button class="etb-btn etb-solution-btn" id="solutionBtnTop" onclick="toggleSolution()" style="display:none">🔓 Solution</button>
+            <span id="pyStatusBadge" class="" style="display: none;">✅ Python Ready</span>
+          </div>
+        </div>
+
+        <!-- Feedback strip -->
+        <div class="feedback-strip" id="feedbackStrip"></div>
+
+        <!-- Hint strip -->
+        <div class="feedback-strip fs-hint" id="hintStrip"></div>
+
+        <!-- Solution strip -->
+        <div class="solution-strip" id="solutionStrip">
+          <div class="solution-strip-title">🔓 Model Solution — study it, don't just copy!</div>
+          <div class="solution-code" id="solutionCode"></div>
+        </div>
+
+        <!-- Code editor (fills remaining space) -->
+        <textarea id="codeEditor" spellcheck="false"># Select a challenge from the left panel to begin!</textarea>
+
+        <!-- Bottom: output + action buttons -->
+        <div class="editor-bottom">
+          <div class="output-zone">
+            <div class="output-bar">
+              <span class="output-bar-title">Output</span>
+              <button class="output-bar-clear" onclick="clearOutput()">Clear</button>
+            </div>
+            <div class="output-scroll">
+              <div id="outputBox" class="">Hello
+</div>
+            </div>
+          </div>
+          <div class="action-col">
+            <button class="action-btn btn-run-a" onclick="runCode()">▶ Run</button>
+            <button class="action-btn btn-submit-a" id="submitBtn" onclick="submitCode()">✔ Submit</button>
+            <div class="action-sep"></div>
+            <button class="action-btn btn-hint-a" onclick="showHint()">💡 Hint</button>
+          </div>
+        </div>
+
+      </div><!-- /editor-col -->
+    </div><!-- /arena-body -->
+  </div>
+
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div style="font-size:3rem">🎉</div>
+    <h2>Awesome Work!</h2>
+    <p id="modalMsg">Problem solved!</p>
+    <button class="btn-modal" onclick="closeModal()">Keep Going! 🚀</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const ADMIN_CREDS={id:'ADMIN',pass:'pyquest2024'};
+function getStudents(){try{return JSON.parse(localStorage.getItem('pq_students')||'[]');}catch{return[];}}
+function saveStudents(s){localStorage.setItem('pq_students',JSON.stringify(s));}
+function getSolved(){try{return JSON.parse(localStorage.getItem('pq_solved_'+currentUser)||'[]');}catch{return[];}}
+function markSolved(id){let s=getSolved();if(!s.includes(id)){s.push(id);}localStorage.setItem('pq_solved_'+currentUser,JSON.stringify(s));}
+
+// Seed default students
+if(!getStudents().length){saveStudents([{name:'Arjun Sharma',id:'PQ001',pass:'arjun123'},{name:'Priya Reddy',id:'PQ002',pass:'priya123'},{name:'Rohan Mehta',id:'PQ003',pass:'rohan123'}]);}
+
+let currentUser=null,pyodide=null,pyReady=false,currentProblem=null,currentFilter='all';
+
+// ===== AUTH =====
+function doLogin(){
+  const id=document.getElementById('loginId').value.trim().toUpperCase();
+  const pass=document.getElementById('loginPass').value;
+  document.getElementById('loginErr').style.display='none';
+  if(id===ADMIN_CREDS.id&&pass===ADMIN_CREDS.pass){showAdmin();return;}
+  const s=getStudents().find(s=>s.id.toUpperCase()===id&&s.pass===pass);
+  if(s){currentUser=s.id;document.getElementById('heroName').textContent=s.name.split(' ')[0]+' 👋';document.getElementById('navName').textContent='👤 '+s.name.split(' ')[0];showScreen('appScreen');initApp();}
+  else{document.getElementById('loginErr').style.display='block';}
+}
+document.addEventListener('keypress',e=>{if(e.key==='Enter'&&document.getElementById('loginScreen').classList.contains('active'))doLogin();});
+function showAdminHint(){document.getElementById('loginId').value='ADMIN';document.getElementById('loginPass').focus();}
+function adminLogout(){showScreen('loginScreen');}
+function doLogout(){currentUser=null;showScreen('loginScreen');document.getElementById('loginId').value='';document.getElementById('loginPass').value='';}
+function showAdmin(){showScreen('adminScreen');renderStudentList();}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+// ===== ADMIN =====
+function renderStudentList(){
+  const s=getStudents();
+  document.getElementById('statTotal').textContent=s.length;
+  document.getElementById('statRevenue').textContent='₹'+(s.length*500).toLocaleString();
+  document.getElementById('studentList').innerHTML=s.map((st,i)=>`<li class="student-item"><div><div style="font-weight:700;font-size:.9rem">${st.name}</div><span class="s-badge">${st.id}</span></div><button class="btn-del" onclick="deleteStudent(${i})">Remove</button></li>`).join('');
+}
+function addStudent(){
+  const name=document.getElementById('newName').value.trim();
+  const id=document.getElementById('newId').value.trim().toUpperCase();
+  const pass=document.getElementById('newPass').value.trim();
+  const err=document.getElementById('addErr');
+  if(!name||!id||!pass){err.textContent='Fill all fields!';err.style.display='block';return;}
+  const s=getStudents();
+  if(s.find(x=>x.id===id)){err.textContent='ID already exists!';err.style.display='block';return;}
+  s.push({name,id,pass});saveStudents(s);
+  document.getElementById('newName').value='';document.getElementById('newId').value='';document.getElementById('newPass').value='';
+  err.style.display='none';renderStudentList();
+}
+function deleteStudent(i){if(!confirm('Remove this student?'))return;const s=getStudents();s.splice(i,1);saveStudents(s);renderStudentList();}
+function exportStudents(){const s=getStudents();const csv='Name,ID,Password\n'+s.map(x=>`${x.name},${x.id},${x.pass}`).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='pyquest_students.csv';a.click();}
+
+// ===== INIT =====
+const FACTS=['Python was named after Monty Python — a comedy show, not a snake! 😂','Python is used by NASA to control spacecraft! 🚀','Instagram is built with Python! 📸','Python is the #1 language for beginners worldwide. Great choice! 🏆','Spotify uses Python to suggest songs! 🎵','The first Python came out in 1991 — older than most of your parents! 👴','Google, YouTube, and Dropbox are all powered by Python! 🌍'];
+function initApp(){document.getElementById('funFact').textContent=FACTS[Math.floor(Math.random()*FACTS.length)];renderBadges();updateProgress();renderProbList();loadLesson(0);initPyodide();setupEditor();}
+function scrollToBadges(){showTab('home');setTimeout(()=>document.getElementById('badges-section').scrollIntoView({behavior:'smooth'}),100);}
+function showTab(name){document.querySelectorAll('.tab-page').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+name).classList.add('active');document.querySelectorAll('.nav-tab').forEach(t=>{if(t.textContent.toLowerCase().includes(name))t.classList.add('active');});}
+
+const BADGES=[
+  {id:'first',icon:'🌱',name:'First Code'},{id:'b10',icon:'🔟',name:'10 Solved'},
+  {id:'b20',icon:'🔥',name:'20 Solved'},{id:'b30',icon:'⚡',name:'30 Solved'},
+  {id:'b40',icon:'💎',name:'40 Solved'},{id:'master',icon:'👑',name:'PyMaster!'},
+  {id:'easy_all',icon:'🌟',name:'Easy King'},{id:'hard_one',icon:'💪',name:'Hard Mode'},
+];
+function renderBadges(){
+  const solved=getSolved();const c=solved.length;
+  const ul=new Set();
+  if(c>=1)ul.add('first');if(c>=10)ul.add('b10');if(c>=20)ul.add('b20');
+  if(c>=30)ul.add('b30');if(c>=40)ul.add('b40');if(c>=55)ul.add('master');
+  if(PROBLEMS.filter(p=>p.diff==='easy').every(p=>solved.includes(p.id)))ul.add('easy_all');
+  if(solved.some(id=>PROBLEMS.find(p=>p.id===id&&p.diff==='hard')))ul.add('hard_one');
+  document.getElementById('badgeRow').innerHTML=BADGES.map(b=>`<div class="badge ${ul.has(b.id)?'unlocked':'locked'}" title="${b.name}"><div class="b-icon">${b.icon}</div><div class="b-name">${b.name}</div></div>`).join('');
+}
+function updateProgress(){const s=getSolved().length;document.getElementById('progNum').textContent=s;document.getElementById('progBar').style.width=(s/PROBLEMS.length*100)+'%';}
+
+// ===== PYODIDE =====
+async function initPyodide(){
+  const b=document.getElementById('pyStatusBadge');
+  if(b){b.textContent='⏳ Loading…';b.className='loading';}
+  try{
+    pyodide=await loadPyodide();pyReady=true;
+    if(b){b.textContent='✅ Python Ready';b.className='';}
+    setTimeout(()=>{if(b)b.style.display='none';},3000);
+  }catch(e){
+    if(b){b.textContent='⚠️ Offline';b.className='error';}
+  }
+}
+
+
+// ===== PROBLEMS (55) =====
+const PROBLEMS=[
+// ---- EASY (25) ----
+{id:'p01',name:'👋 Hello, World!',diff:'easy',topic:'print()',concepts:['print()','Strings'],
+desc:'Print the text: Hello, World!\n\nThis is every programmer\'s first program!',
+starter:'# Print Hello, World!\n',hint:'Use print("Hello, World!")',
+sample:'Hello, World!',
+solution:'print("Hello, World!")',
+check:o=>o.includes('Hello, World!')},
+
+{id:'p02',name:'🔢 Print Numbers 1–10',diff:'easy',topic:'Loops',
+desc:'Print the numbers 1 to 10, each on a new line.',
+starter:'# Print 1 to 10\n',hint:'Use: for i in range(1, 11): then print(i)',
+sample:'1\n2\n3\n...\n10',
+solution:'for i in range(1, 11):\n    print(i)',
+check:o=>o.includes('1')&&o.includes('10')&&o.split('\n').filter(x=>x.trim()).length>=10},
+
+{id:'p03',name:'➕ Add Two Numbers',diff:'easy',topic:'Variables & Math',
+desc:'Store 15 and 27 in two variables, add them together, and print the result.',
+starter:'# Add two numbers\na = 15\nb = 27\n# print a + b\n',hint:'print(a + b) will give you 42',
+sample:'42',
+solution:'a = 15\nb = 27\nprint(a + b)',
+check:o=>o.includes('42')},
+
+{id:'p04',name:'🌡️ Celsius to Fahrenheit',diff:'easy',topic:'Variables & Math',
+desc:'Convert 100°C to Fahrenheit.\nFormula: F = (C × 9/5) + 32\nPrint the result.',
+starter:'celsius = 100\n# apply the formula!\n',hint:'fahrenheit = (celsius * 9/5) + 32',
+sample:'212.0',
+solution:'celsius = 100\nfahrenheit = (celsius * 9/5) + 32\nprint(fahrenheit)',
+check:o=>o.includes('212')},
+
+{id:'p05',name:'📐 Area of Rectangle',diff:'easy',topic:'Math',
+desc:'Find the area of a rectangle with width = 8 and height = 5.\nArea = width × height\nPrint: Area = 40',
+starter:'width = 8\nheight = 5\n# calculate area\n',hint:'area = width * height, then print("Area =", area)',
+sample:'Area = 40',
+solution:'width = 8\nheight = 5\narea = width * height\nprint("Area =", area)',
+check:o=>o.includes('40')},
+
+{id:'p06',name:'🔤 Shout Your Name',diff:'easy',topic:'Strings',
+desc:'Store your name in a variable and print it in ALL CAPITAL LETTERS.',
+starter:'name = "python"\n# print name in capitals\n',hint:'Use name.upper() to convert to capitals',
+sample:'PYTHON',
+solution:'name = "python"\nprint(name.upper())',
+check:o=>o.includes('PYTHON')},
+
+{id:'p07',name:'⭐ Star Line',diff:'easy',topic:'Strings',
+desc:'Print a line of 20 stars like this:\n********************',
+starter:'# print 20 stars\n',hint:'print("*" * 20) repeats the star 20 times!',
+sample:'********************',
+solution:'print("*" * 20)',
+check:o=>o.includes('********************')},
+
+{id:'p08',name:'🎯 Even or Odd',diff:'easy',topic:'If / Else',
+desc:'Check if the number 17 is even or odd.\nPrint: "17 is Odd" or "17 is Even"',
+starter:'number = 17\n# check if even or odd\n',hint:'Use: if number % 2 == 0: ... else: ...',
+sample:'17 is Odd',
+solution:'number = 17\nif number % 2 == 0:\n    print(number, "is Even")\nelse:\n    print(number, "is Odd")',
+check:o=>o.toLowerCase().includes('odd')},
+
+{id:'p09',name:'📊 Biggest of Two',diff:'easy',topic:'If / Else',
+desc:'Compare 45 and 67. Print which one is bigger.\nPrint: "67 is bigger"',
+starter:'a = 45\nb = 67\n# find the bigger number\n',hint:'if a > b: print(a,"is bigger") else: print(b,"is bigger")',
+sample:'67 is bigger',
+solution:'a = 45\nb = 67\nif a > b:\n    print(a, "is bigger")\nelse:\n    print(b, "is bigger")',
+check:o=>o.includes('67')&&o.toLowerCase().includes('big')},
+
+{id:'p10',name:'🔁 Count Down!',diff:'easy',topic:'Loops',
+desc:'Count DOWN from 10 to 1, printing each number. Then print "Blast off! 🚀"',
+starter:'# count down from 10\n',hint:'for i in range(10, 0, -1): print(i) — the -1 goes backwards!',
+sample:'10\n9\n...\n1\nBlast off! 🚀',
+solution:'for i in range(10, 0, -1):\n    print(i)\nprint("Blast off! 🚀")',
+check:o=>o.includes('10')&&o.includes('1')&&o.toLowerCase().includes('blast')},
+
+{id:'p11',name:'⭐ Star Triangle',diff:'easy',topic:'Loops',
+desc:'Print a triangle of stars with 5 rows:\n*\n**\n***\n****\n*****',
+starter:'# star triangle\n',hint:'for i in range(1,6): print("*" * i)',
+sample:'*\n**\n***\n****\n*****',
+solution:'for i in range(1, 6):\n    print("*" * i)',
+check:o=>o.includes('*\n')&&o.includes('*****')},
+
+{id:'p12',name:'🔢 FizzBuzz',diff:'easy',topic:'Loops & Conditions',concepts:['for loops','if/elif/else','Modulo %','Logic'],
+desc:'Numbers 1–20:\n- Divisible by 3 → print "Fizz"\n- Divisible by 5 → print "Buzz"\n- Both → print "FizzBuzz"\n- Otherwise → print the number',
+starter:'for i in range(1, 21):\n    pass  # replace pass!\n',hint:'Check both first: if i%3==0 and i%5==0: FizzBuzz',
+sample:'1\n2\nFizz\n4\nBuzz\nFizz\n...\n15: FizzBuzz',
+solution:'for i in range(1, 21):\n    if i % 3 == 0 and i % 5 == 0:\n        print("FizzBuzz")\n    elif i % 3 == 0:\n        print("Fizz")\n    elif i % 5 == 0:\n        print("Buzz")\n    else:\n        print(i)',
+check:o=>o.includes('FizzBuzz')&&o.includes('Fizz')&&o.includes('Buzz')},
+
+{id:'p13',name:'➕ Sum of 1–100',diff:'easy',topic:'Loops',
+desc:'Use a loop to add up all numbers from 1 to 100.\nPrint the total. (Answer: 5050)',
+starter:'total = 0\n# add 1 to 100\n',hint:'for i in range(1, 101): total += i',
+sample:'5050',
+solution:'total = 0\nfor i in range(1, 101):\n    total += i\nprint(total)',
+check:o=>o.includes('5050')},
+
+{id:'p14',name:'🔤 Word Counter',diff:'easy',topic:'Strings',
+desc:'Count the number of words in:\n"Python is the most amazing programming language"\nPrint: 7',
+starter:'sentence = "Python is the most amazing programming language"\n# count words\n',hint:'sentence.split() breaks into words, len() counts them',
+sample:'7',
+solution:'sentence = "Python is the most amazing programming language"\nwords = sentence.split()\nprint(len(words))',
+check:o=>o.includes('7')},
+
+{id:'p15',name:'🔄 Reverse a String',diff:'easy',topic:'Strings',
+desc:'Reverse the string "PyQuest" and print it.\nExpected: tseuQyP',
+starter:'word = "PyQuest"\n# reverse it!\n',hint:'word[::-1] reads the string backwards',
+sample:'tseuQyP',
+solution:'word = "PyQuest"\nprint(word[::-1])',
+check:o=>o.toLowerCase().includes('tseuqyp')},
+
+{id:'p16',name:'📋 List Sum',diff:'easy',topic:'Lists',
+desc:'Find and print the sum of this list:\n[10, 20, 30, 40, 50]\nExpected: 150',
+starter:'numbers = [10, 20, 30, 40, 50]\n# find the sum\n',hint:'Use sum(numbers) or loop through and add',
+sample:'150',
+solution:'numbers = [10, 20, 30, 40, 50]\nprint(sum(numbers))',
+check:o=>o.includes('150')},
+
+{id:'p17',name:'🔢 Multiplication Table of 5',diff:'easy',topic:'Loops',
+desc:'Print the multiplication table of 5:\n5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50',
+starter:'for i in range(1, 11):\n    pass\n',hint:'print(f"5 x {i} = {5*i}")',
+sample:'5 x 1 = 5\n5 x 2 = 10\n...\n5 x 10 = 50',
+solution:'for i in range(1, 11):\n    print(f"5 x {i} = {5*i}")',
+check:o=>o.includes('5 x 1 = 5')&&o.includes('5 x 10 = 50')},
+
+{id:'p18',name:'📏 String Length',diff:'easy',topic:'Strings',
+desc:'Find and print the length of the word "Hyderabad".\nExpected: 9',
+starter:'city = "Hyderabad"\n# find its length\n',hint:'len(city) gives the number of characters',
+sample:'9',
+solution:'city = "Hyderabad"\nprint(len(city))',
+check:o=>o.includes('9')},
+
+{id:'p19',name:'🔢 Squares 1–10',diff:'easy',topic:'Loops',
+desc:'Print the square of each number from 1 to 10.\nLike: 1, 4, 9, 16 ... 100',
+starter:'for i in range(1, 11):\n    pass\n',hint:'print(i ** 2) prints i squared',
+sample:'1\n4\n9\n16\n25\n...\n100',
+solution:'for i in range(1, 11):\n    print(i ** 2)',
+check:o=>o.includes('1')&&o.includes('100')&&o.includes('25')},
+
+{id:'p20',name:'🎲 Guess My Number',diff:'easy',topic:'Random',
+desc:'Use random to pick a number 1–10.\nPrint: "The secret number is: X"',
+starter:'import random\n# generate a random number 1-10\n',hint:'random.randint(1, 10) gives a random integer',
+sample:'The secret number is: 7',
+solution:'import random\nn = random.randint(1, 10)\nprint("The secret number is:", n)',
+check:o=>o.toLowerCase().includes('secret')||o.toLowerCase().includes('number')},
+
+{id:'p21',name:'🌡️ Fahrenheit to Celsius',diff:'easy',topic:'Math',
+desc:'Convert 212°F to Celsius.\nFormula: C = (F - 32) × 5/9\nPrint the result: 100.0',
+starter:'fahrenheit = 212\n# convert to celsius\n',hint:'celsius = (fahrenheit - 32) * 5/9',
+sample:'100.0',
+solution:'fahrenheit = 212\ncelsius = (fahrenheit - 32) * 5/9\nprint(celsius)',
+sample:'SI = 100.0',
+solution:'p = 1000\nr = 5\nt = 2\nsi = (p * r * t) / 100\nprint("SI =", si)',
+check:o=>o.includes('100')},
+
+{id:'p22',name:'📋 Biggest in List',diff:'easy',topic:'Lists',
+desc:'Find and print the largest number in:\n[3, 67, 21, 99, 45, 8]\nExpected: 99',
+starter:'nums = [3, 67, 21, 99, 45, 8]\n# find the maximum\n',hint:'max(nums) returns the largest number',
+sample:'99',
+solution:'nums = [3, 67, 21, 99, 45, 8]\nprint(max(nums))',
+check:o=>o.includes('99')},
+
+{id:'p23',name:'📋 Sort a List',diff:'easy',topic:'Lists',
+desc:'Sort this list from smallest to biggest and print it:\n[5, 2, 8, 1, 9, 3]\nExpected: [1, 2, 3, 5, 8, 9]',
+starter:'nums = [5, 2, 8, 1, 9, 3]\n# sort the list\n',hint:'nums.sort() sorts in place, then print(nums)',
+sample:'[1, 2, 3, 5, 8, 9]',
+solution:'nums = [5, 2, 8, 1, 9, 3]\nnums.sort()\nprint(nums)',
+check:o=>o.includes('[1, 2, 3, 5, 8, 9]')},
+
+{id:'p24',name:'🔤 Count Vowels',diff:'easy',topic:'Strings & Loops',
+desc:'Count how many vowels are in the word "programming".\nExpected: 3 (o, a, i)',
+starter:'word = "programming"\n# count vowels a,e,i,o,u\n',hint:'for letter in word: if letter in "aeiou": count += 1',
+sample:'3',
+solution:'word = "programming"\ncount = 0\nfor letter in word:\n    if letter in "aeiou":\n        count += 1\nprint(count)',
+check:o=>o.includes('3')},
+
+{id:'p25',name:'🔄 Palindrome Check',diff:'easy',topic:'Strings',
+desc:'Check if "racecar" is a palindrome (reads the same forwards and backwards).\nPrint: "Yes, palindrome!" or "No, not a palindrome"',
+starter:'word = "racecar"\n# check if palindrome\n',hint:'word == word[::-1] is True if it is a palindrome',
+sample:'Yes, palindrome!',
+solution:'word = "racecar"\nif word == word[::-1]:\n    print("Yes, palindrome!")\nelse:\n    print("No, not a palindrome")',
+check:o=>o.toLowerCase().includes('yes')||o.toLowerCase().includes('palindrome')},
+
+// ---- MEDIUM (20) ----
+{id:'p26',name:'📊 Average of a List',diff:'medium',topic:'Lists & Math',
+desc:'Find and print the average of:\n[85, 92, 78, 95, 88]\nRound to 2 decimal places.',
+starter:'marks = [85, 92, 78, 95, 88]\n# find the average\n',hint:'average = sum(marks) / len(marks)',
+sample:'87.6',
+solution:'marks = [85, 92, 78, 95, 88]\navg = sum(marks) / len(marks)\nprint(round(avg, 2))',
+check:o=>o.includes('87.6')},
+
+{id:'p27',name:'🌟 Number Pattern',diff:'medium',topic:'Nested Loops',
+desc:'Print this number pattern:\n1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5',
+starter:'# print the number pattern\n',hint:'for i in range(1,6): print(*range(1,i+1))',
+sample:'1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5',
+solution:'for i in range(1, 6):\n    print(*range(1, i+1))',
+check:o=>o.includes('1 2 3 4 5')&&o.includes('1\n')},
+
+{id:'p28',name:'💰 Simple Interest',diff:'medium',topic:'Math & Functions',
+desc:'Calculate Simple Interest.\nPrincipal = 1000, Rate = 5%, Time = 2 years\nFormula: SI = P × R × T / 100\nPrint: SI = 100.0',
+starter:'p = 1000\nr = 5\nt = 2\n# calculate simple interest\n',hint:'si = (p * r * t) / 100',
+check:o=>o.includes('100')},
+
+{id:'p29',name:'🔢 Fibonacci Sequence',diff:'medium',topic:'Loops',concepts:['while/for loops','Variables','Tuple swap'],
+desc:'Print the first 10 numbers of the Fibonacci sequence.\n0, 1, 1, 2, 3, 5, 8, 13, 21, 34',
+starter:'a, b = 0, 1\n# print first 10 fibonacci numbers\n',hint:'for i in range(10): print(a); a, b = b, a+b',
+sample:'0 1 1 2 3 5 8 13 21 34',
+solution:'a, b = 0, 1\nfor i in range(10):\n    print(a, end=" ")\n    a, b = b, a+b',
+check:o=>o.includes('0')&&o.includes('34')&&o.includes('21')},
+
+{id:'p30',name:'🎯 Prime Number Check',diff:'medium',topic:'Loops & Conditions',concepts:['for loops','Modulo %','Boolean flags'],
+desc:'Check if 17 is a prime number.\nA prime has no divisors except 1 and itself.\nPrint: "17 is Prime" or "17 is Not Prime"',
+starter:'n = 17\nis_prime = True\n# check if n is prime\n',hint:'for i in range(2, n): if n % i == 0: is_prime = False',
+sample:'17 is Prime',
+solution:'n = 17\nis_prime = True\nfor i in range(2, n):\n    if n % i == 0:\n        is_prime = False\nif is_prime:\n    print(n, "is Prime")\nelse:\n    print(n, "is Not Prime")',
+check:o=>o.toLowerCase().includes('prime')&&!o.toLowerCase().includes('not prime')},
+
+{id:'p31',name:'🔢 Factorial',diff:'medium',topic:'Loops',
+desc:'Calculate 7! (7 factorial).\n7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040\nPrint: 5040',
+starter:'n = 7\nresult = 1\n# calculate factorial\n',hint:'for i in range(1, n+1): result *= i',
+sample:'5040',
+solution:'n = 7\nresult = 1\nfor i in range(1, n+1):\n    result *= i\nprint(result)',
+check:o=>o.includes('5040')},
+
+{id:'p32',name:'🗺️ Dictionary Lookup',diff:'medium',topic:'Dictionaries',
+desc:'Create a dictionary with 3 fruit prices:\napple: 20, banana: 10, mango: 50\nPrint the price of mango.',
+starter:'# create fruit price dictionary\n',hint:'prices = {"apple":20,"banana":10,"mango":50}\nprint(prices["mango"])',
+sample:'50',
+solution:'prices = {"apple": 20, "banana": 10, "mango": 50}\nprint(prices["mango"])',
+check:o=>o.includes('50')},
+
+{id:'p33',name:'📋 Remove Duplicates',diff:'medium',topic:'Lists & Sets',
+desc:'Remove duplicates from this list and print unique items:\n[1, 2, 2, 3, 4, 4, 5]\nExpected: [1, 2, 3, 4, 5]',
+starter:'nums = [1, 2, 2, 3, 4, 4, 5]\n# remove duplicates\n',hint:'list(set(nums)) removes duplicates, but may change order. Try sorted(set(nums))!',
+check:o=>o.includes('1')&&o.includes('5')&&o.count?o.split('2').length<=2:true},
+
+{id:'p34',name:'🔤 Title Case',diff:'medium',topic:'Strings',
+desc:'Convert this to title case and print it:\n"the quick brown fox"\nExpected: The Quick Brown Fox',
+starter:'text = "the quick brown fox"\n# convert to title case\n',hint:'text.title() converts to Title Case',
+sample:'The Quick Brown Fox',
+solution:'text = "the quick brown fox"\nprint(text.title())',
+check:o=>o.includes('The Quick Brown Fox')},
+
+{id:'p35',name:'📐 Right Triangle',diff:'medium',topic:'Nested Loops',
+desc:'Print a right-angle star triangle of 5 rows:\n*\n**\n***\n****\n*****\nAnd also an upside-down version below it.',
+starter:'# right triangle then upside down\n',hint:'Two loops: range(1,6) then range(5,0,-1)',
+check:o=>o.includes('*****')&&o.split('*****').length>2},
+
+{id:'p36',name:'🎲 Dice Simulator',diff:'medium',topic:'Random',
+desc:'Simulate rolling 2 dice 5 times.\nFor each roll, print the values and the total.\nLike: Dice 1: 3, Dice 2: 4, Total: 7',
+starter:'import random\nfor i in range(5):\n    pass\n',hint:'d1 = random.randint(1,6); d2 = random.randint(1,6)',
+check:o=>o.toLowerCase().includes('total')&&o.split('\n').filter(x=>x.trim()).length>=5},
+
+{id:'p37',name:'⚙️ Greet Function',diff:'medium',topic:'Functions',
+desc:'Write a function called greet(name) that prints:\n"Hello, [name]! Welcome to PyQuest! 🐍"\nCall it with: greet("Arjun")',
+starter:'def greet(name):\n    pass  # write your code here!\n\ngreet("Arjun")\n',hint:'Inside the function: print(f"Hello, {name}! Welcome to PyQuest! 🐍")',
+sample:'Hello, Arjun! Welcome to PyQuest! 🐍',
+solution:'def greet(name):\n    print(f"Hello, {name}! Welcome to PyQuest! 🐍")\n\ngreet("Arjun")',
+check:o=>o.includes('Arjun')&&o.toLowerCase().includes('hello')},
+
+{id:'p38',name:'🔢 Count Digits',diff:'medium',topic:'Strings & Loops',
+desc:'Count how many digits are in the number 9867452310.\nHint: convert to string first!\nExpected: 10',
+starter:'n = "9867452310"\n# count the digits\n',hint:'len(n) gives the number of characters = number of digits!',
+sample:'10',
+solution:'n = "9867452310"\nprint(len(n))',
+check:o=>o.includes('10')},
+
+{id:'p39',name:'📋 List Reversal',diff:'medium',topic:'Lists',
+desc:'Reverse this list WITHOUT using .reverse() or [::-1]:\n[1, 2, 3, 4, 5]\nExpected: [5, 4, 3, 2, 1]',
+starter:'nums = [1, 2, 3, 4, 5]\nreversed_list = []\n# reverse it manually\n',hint:'for i in range(len(nums)-1, -1, -1): reversed_list.append(nums[i])',
+sample:'[5, 4, 3, 2, 1]',
+solution:'nums = [1, 2, 3, 4, 5]\nreversed_list = []\nfor i in range(len(nums)-1, -1, -1):\n    reversed_list.append(nums[i])\nprint(reversed_list)',
+check:o=>o.includes('[5, 4, 3, 2, 1]')},
+
+{id:'p40',name:'💡 Power Function',diff:'medium',topic:'Functions & Math',
+desc:'Write a function power(base, exp) that returns base raised to the power exp.\nTest: power(2, 8) should print 256.',
+starter:'def power(base, exp):\n    pass\n\nprint(power(2, 8))\n',hint:'Use a loop: result = 1; for i in range(exp): result *= base',
+sample:'256',
+solution:'def power(base, exp):\n    result = 1\n    for i in range(exp):\n        result *= base\n    return result\nprint(power(2, 8))',
+check:o=>o.includes('256')},
+
+{id:'p41',name:'📊 Grade Calculator',diff:'medium',topic:'If / Elif / Else',
+desc:'Given marks = 73, print the grade:\n90+ → A\n75–89 → B\n60–74 → C\nBelow 60 → F\nExpected: C',
+starter:'marks = 73\n# print the grade\n',hint:'Use if/elif/else with the conditions above',
+sample:'C',
+solution:'marks = 73\nif marks >= 90:\n    print("A")\nelif marks >= 75:\n    print("B")\nelif marks >= 60:\n    print("C")\nelse:\n    print("F")',
+check:o=>o.trim().includes('C')},
+
+{id:'p42',name:'🔤 Anagram Check',diff:'medium',topic:'Strings',
+desc:'Check if "listen" and "silent" are anagrams.\n(Anagrams use the same letters in different order)\nPrint: "Yes, anagram!" or "No"',
+starter:'w1 = "listen"\nw2 = "silent"\n# check if they are anagrams\n',hint:'sorted(w1) == sorted(w2) is True if they are anagrams!',
+sample:'Yes, anagram!',
+solution:'w1 = "listen"\nw2 = "silent"\nif sorted(w1) == sorted(w2):\n    print("Yes, anagram!")\nelse:\n    print("No")',
+check:o=>o.toLowerCase().includes('yes')||o.toLowerCase().includes('anagram')},
+
+{id:'p43',name:'📋 Second Largest',diff:'medium',topic:'Lists',
+desc:'Find the second largest number in:\n[12, 45, 2, 78, 34, 67]\nExpected: 67',
+starter:'nums = [12, 45, 2, 78, 34, 67]\n# find second largest\n',hint:'sorted(nums)[-2] gives the second largest!',
+sample:'67',
+solution:'nums = [12, 45, 2, 78, 34, 67]\nprint(sorted(nums)[-2])',
+check:o=>o.includes('67')},
+
+{id:'p44',name:'🔁 String Palindrome Words',diff:'medium',topic:'Loops & Strings',
+desc:'From this list, print only the palindromes:\n["racecar", "hello", "level", "world", "madam"]\nExpected: racecar, level, madam',
+starter:'words = ["racecar", "hello", "level", "world", "madam"]\n',hint:'for w in words: if w == w[::-1]: print(w)',
+sample:'racecar\nlevel\nmadam',
+solution:'words = ["racecar", "hello", "level", "world", "madam"]\nfor w in words:\n    if w == w[::-1]:\n        print(w)',
+check:o=>o.includes('racecar')&&o.includes('level')&&o.includes('madam')&&!o.includes('hello')},
+
+{id:'p45',name:'📐 Circle Area',diff:'medium',topic:'Math Module',
+desc:'Calculate the area of a circle with radius = 7.\nFormula: A = π × r²\nUse math.pi! Print rounded to 2 decimal places.',
+starter:'import math\nr = 7\n# calculate area\n',hint:'area = math.pi * r**2; print(round(area, 2))',
+sample:'153.94',
+solution:'import math\nr = 7\narea = math.pi * r**2\nprint(round(area, 2))',
+check:o=>o.includes('153.94')},
+
+// ---- HARD (10) ----
+{id:'p46',name:'🔢 All Primes to 50',diff:'hard',topic:'Loops & Logic',
+desc:'Print all prime numbers from 2 to 50.\n2 3 5 7 11 13 17 19 23 29 31 37 41 43 47',
+starter:'# find all primes from 2 to 50\n',hint:'Nested loop: for each n, check if any i from 2 to n-1 divides n',
+sample:'2 3 5 7 11 13 ... 47',
+solution:'for n in range(2, 51):\n    is_p = all(n % i != 0 for i in range(2, n))\n    if is_p:\n        print(n, end=" ")',
+check:o=>o.includes('2')&&o.includes('47')&&o.includes('41')&&o.includes('43')&&!o.includes('4\n')&&!o.includes('6\n')},
+
+{id:'p47',name:'📊 Bubble Sort',diff:'hard',topic:'Algorithms',concepts:['Nested loops','List swapping','Sorting'],
+desc:'Implement bubble sort on [64, 34, 25, 12, 22, 11, 90].\nPrint the sorted list: [11, 12, 22, 25, 34, 64, 90]',
+starter:'arr = [64, 34, 25, 12, 22, 11, 90]\n# implement bubble sort\n',hint:'for i in range(n): for j in range(0, n-i-1): if arr[j]>arr[j+1]: swap them',
+sample:'[11, 12, 22, 25, 34, 64, 90]',
+solution:'arr=[64,34,25,12,22,11,90]\nn=len(arr)\nfor i in range(n):\n    for j in range(0,n-i-1):\n        if arr[j]>arr[j+1]:\n            arr[j],arr[j+1]=arr[j+1],arr[j]\nprint(arr)',
+check:o=>o.includes('[11, 12, 22, 25, 34, 64, 90]')},
+
+{id:'p48',name:'🌟 Pascal Triangle',diff:'hard',topic:'Nested Loops & Lists',
+desc:'Print the first 5 rows of Pascal\'s Triangle:\n[1]\n[1, 1]\n[1, 2, 1]\n[1, 3, 3, 1]\n[1, 4, 6, 4, 1]',
+starter:'# print Pascal\'s Triangle rows\n',hint:'Each row starts and ends with 1. Middle: previous row [i-1] + previous row [i]',
+sample:'[1]\n[1, 1]\n[1, 2, 1]\n[1, 3, 3, 1]\n[1, 4, 6, 4, 1]',
+solution:'rows=[[1]]\nfor i in range(1,5):\n    r=[1]+[rows[i-1][j]+rows[i-1][j+1] for j in range(len(rows[i-1])-1)]+[1]\n    rows.append(r)\nfor r in rows: print(r)',
+check:o=>o.includes('[1, 4, 6, 4, 1]')&&o.includes('[1, 2, 1]')},
+
+{id:'p49',name:'🔄 Caesar Cipher',diff:'hard',topic:'Strings & Loops',concepts:['Strings','chr/ord','Loops','Modulo'],
+desc:'Encode the message "hello" using Caesar cipher with shift=3.\nEach letter shifts 3 forward: h→k, e→h, l→o, l→o, o→r\nExpected: khoor',
+starter:'msg = "hello"\nshift = 3\n# encode it\n',hint:'for c in msg: encoded += chr((ord(c) - ord("a") + shift) % 26 + ord("a"))',
+sample:'khoor',
+solution:'msg = "hello"\nshift = 3\nresult = ""\nfor c in msg:\n    result += chr((ord(c) - ord("a") + shift) % 26 + ord("a"))\nprint(result)',
+check:o=>o.includes('khoor')},
+
+{id:'p50',name:'🎯 Number to Words',diff:'hard',topic:'Dictionaries & Logic',
+desc:'Convert digits to words for the number 456:\n4→"Four", 5→"Five", 6→"Six"\nPrint: Four Five Six',
+starter:'n = "456"\n# convert each digit to its word\n',hint:'Make a dictionary: {0:"Zero",1:"One",...} then loop through each digit of n',
+sample:'Four Five Six',
+solution:'words={"0":"Zero","1":"One","2":"Two","3":"Three","4":"Four","5":"Five","6":"Six","7":"Seven","8":"Eight","9":"Nine"}\nprint(" ".join(words[d] for d in "456"))',
+check:o=>o.includes('Four')&&o.includes('Five')&&o.includes('Six')},
+
+{id:'p51',name:'📊 Frequency Counter',diff:'hard',topic:'Dictionaries',
+desc:'Count how many times each letter appears in "programming".\nPrint each letter and its count, sorted A-Z.',
+starter:'word = "programming"\n# count letter frequencies\n',hint:'Use a dict: for c in word: freq[c] = freq.get(c,0) + 1',
+check:o=>o.includes('g')&&o.includes('m')&&o.includes('r')},
+
+{id:'p52',name:'🔢 Binary Conversion',diff:'hard',topic:'Math & Loops',
+desc:'Convert the decimal number 42 to binary without using bin().\nExpected: 101010\nHint: repeatedly divide by 2 and collect remainders.',
+starter:'n = 42\nbinary = ""\n# convert to binary\n',hint:'while n > 0: binary = str(n%2) + binary; n //= 2',
+sample:'101010',
+solution:'n = 42\nbinary = ""\nwhile n > 0:\n    binary = str(n % 2) + binary\n    n //= 2\nprint(binary)',
+check:o=>o.includes('101010')},
+
+{id:'p53',name:'🌀 Spiral Number Print',diff:'hard',topic:'Nested Loops',
+desc:'Print numbers 1–25 in a 5×5 grid format:\n 1  2  3  4  5\n 6  7  8  9 10\n11 12 13 14 15\n16 17 18 19 20\n21 22 23 24 25',
+starter:'# print 5x5 grid\n',hint:'for i in range(1,26): print(f"{i:3}", end=""); if i%5==0: print()',
+check:o=>o.includes('1')&&o.includes('25')&&o.includes('15')},
+
+{id:'p54',name:'📦 Matrix Addition',diff:'hard',topic:'Nested Lists',
+desc:'Add these two 2×2 matrices and print the result:\nA = [[1,2],[3,4]]\nB = [[5,6],[7,8]]\nExpected: [[6,8],[10,12]]',
+starter:'A = [[1,2],[3,4]]\nB = [[5,6],[7,8]]\n# add the matrices\n',hint:'result[i][j] = A[i][j] + B[i][j] using nested loops',
+sample:'[[6, 8], [10, 12]]',
+solution:'A=[[1,2],[3,4]]\nB=[[5,6],[7,8]]\nR=[[A[i][j]+B[i][j] for j in range(2)] for i in range(2)]\nprint(R)',
+check:o=>o.includes('[6, 8]')&&o.includes('[10, 12]')},
+
+{id:'p55',name:'🔐 Password Strength',diff:'hard',topic:'Strings & Logic',concepts:['Strings','any()','Boolean logic','Conditions'],
+desc:'Check if "Pyth0n!" is a strong password.\nStrong means: 8+ chars, has uppercase, lowercase, digit, and special char.\nPrint: "Strong" or "Weak"',
+starter:'password = "Pyth0n!"\n# check password strength\n',hint:'Check: len>=8, any(c.isupper()), any(c.islower()), any(c.isdigit()), any(c in "!@#$%")',
+sample:'Strong',
+solution:'p="Pyth0n!"\nif len(p)>=8 and any(c.isupper() for c in p) and any(c.islower() for c in p) and any(c.isdigit() for c in p) and any(c in "!@#$%" for c in p):\n    print("Strong")\nelse:\n    print("Weak")',
+check:o=>o.toLowerCase().includes('strong')},
+];
+
+// ===== PROBLEM LIST + ARENA JS =====
+
+// Drawer
+function openDrawer(){
+  document.getElementById('challengeDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('challengeDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+}
+
+let probFilterValue='all';
+let attemptCount={};
+
+function setFilter(val,btn){
+  probFilterValue=val;
+  document.querySelectorAll('.filt-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProbList();
+}
+function filterProbs(){renderProbList();}
+
+function renderProbList(){
+  const search=document.getElementById('probSearch').value.toLowerCase();
+  const solved=getSolved();
+  const icons={easy:'🟢',medium:'🟡',hard:'🔴'};
+  const filtered=PROBLEMS.filter(p=>{
+    const mf=probFilterValue==='all'||p.diff===probFilterValue;
+    const ms=!search||p.name.toLowerCase().includes(search)||p.topic.toLowerCase().includes(search);
+    return mf&&ms;
+  });
+  document.getElementById('probList').innerHTML=filtered.length===0
+    ? '<li style="padding:1rem;text-align:center;color:var(--muted);font-size:.85rem">No problems match your filter 🔍</li>'
+    : filtered.map(p=>{
+        const isSolved=solved.includes(p.id);
+        const isSel=currentProblem&&currentProblem.id===p.id;
+        return `<li class="prob-item${isSolved?' solved':''}${isSel?' selected':''}" onclick="selectProblem('${p.id}')">
+          <span class="pi-icon">${icons[p.diff]||'⚪'}</span>
+          <div class="pi-info">
+            <div class="pi-name">${p.name}</div>
+            <div class="pi-meta">
+              <span class="prob-diff diff-${p.diff}">${p.diff}</span>
+              <span class="pi-topic">${p.topic}</span>
+            </div>
+          </div>
+          <span class="pi-check">${isSolved?'✅':''}</span>
+        </li>`;
+      }).join('');
+  // update drawer stats
+  const s=solved.length;
+  const el1=document.getElementById('dstatSolved');
+  const el2=document.getElementById('dstatPct');
+  if(el1)el1.textContent=s;
+  if(el2)el2.textContent=Math.round(s/PROBLEMS.length*100)+'%';
+}
+
+function selectProblem(id){
+  currentProblem=PROBLEMS.find(p=>p.id===id);
+  if(!currentProblem)return;
+  attemptCount[id]=attemptCount[id]||0;
+  renderProbList(); // refresh selected highlight
+  closeDrawer();
+  buildDescPanel();
+  // reset editor side
+  document.getElementById('codeEditor').value=currentProblem.starter;
+  setOutput('Run your code, then click ✔ Submit to check your answer!','');
+  document.getElementById('feedbackStrip').className='feedback-strip';
+  document.getElementById('hintStrip').className='feedback-strip fs-hint';
+  document.getElementById('solutionStrip').classList.remove('open');
+  document.getElementById('submitBtn').disabled=true;
+  const solved=getSolved();
+  if(attemptCount[id]>=3||solved.includes(id)){showSolutionBtn();}else{hideSolutionBtn();}
+}
+
+function buildDescPanel(){
+  const p=currentProblem;
+  if(!p)return;
+  const solved=getSolved().includes(p.id);
+  const ac=attemptCount[p.id]||0;
+  const probNum=PROBLEMS.findIndex(x=>x.id===p.id)+1;
+  // concept pills
+  const concepts=p.concepts||[p.topic];
+  const pills=concepts.map(c=>`<span class="cpill">${c}</span>`).join('');
+  // dot colours
+  const dot=i=>`<div class="att-dot${ac>=i?' used':''}" id="attDot${i}"></div>`;
+  document.getElementById('probDescCol').innerHTML=`
+    <div class="pdc-header">
+      <div class="pdc-num">Challenge ${probNum} of ${PROBLEMS.length}</div>
+      <div class="pdc-title">${p.name}</div>
+      <div class="pdc-badges">
+        <span class="pdc-badge diff-${p.diff}">${p.diff}</span>
+        <span class="pdc-badge topic">📌 ${p.topic}</span>
+        ${solved?'<span class="pdc-badge solved">✅ Solved</span>':''}
+      </div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">📋 Task</div>
+      <div class="pdc-desc">${p.desc}</div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">✅ Expected Output</div>
+      <div class="pdc-sample"><code>${p.sample||'See task description above'}</code></div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">🧠 Concepts Used</div>
+      <div class="concept-pill-row">${pills}</div>
+    </div>
+
+    <div class="pdc-section">
+      <div class="pdc-section-label">🎯 Attempts</div>
+      <div class="attempt-tracker">
+        ${dot(1)}${dot(2)}${dot(3)}
+        <span class="att-label">${3-Math.min(ac,3)} attempt${3-Math.min(ac,3)===1?'':'s'} left before solution unlocks</span>
+      </div>
+    </div>
+
+    ${p.hint?`<div class="pdc-section">
+      <div class="pdc-section-label">💡 Hint (click the Hint button to reveal)</div>
+      <div style="font-size:.82rem;color:var(--muted);font-style:italic">Hint is hidden — try first!</div>
+    </div>`:''}
+  `;
+}
+
+function updateDescDots(){
+  const ac=attemptCount[currentProblem.id]||0;
+  for(let i=1;i<=3;i++){
+    const d=document.getElementById('attDot'+i);
+    if(d)d.className='att-dot'+(i<=ac?' used':'');
+  }
+  const lbl=document.querySelector('.att-label');
+  if(lbl)lbl.textContent=(3-Math.min(ac,3))+' attempt'+(3-Math.min(ac,3)===1?'':'s')+' left before solution unlocks';
+}
+
+// ===== RUN + SUBMIT =====
+async function runCode(){
+  if(!pyReady){setOutput('⏳ Python is still loading. Please wait a moment!','err');return;}
+  const code=document.getElementById('codeEditor').value;
+  setOutput('','');
+  let out='';
+  pyodide.setStdout({batched:s=>{out+=s+'\n';}});
+  pyodide.setStderr({batched:s=>{out+='❌ '+s+'\n';}});
+  try{
+    await pyodide.runPythonAsync(code);
+    setOutput(out||'(no output)','');
+    if(currentProblem)document.getElementById('submitBtn').disabled=false;
+  }catch(e){
+    setOutput('❌ SyntaxError: '+e.message,'err');
+  }
+}
+
+async function submitCode(){
+  if(!pyReady||!currentProblem)return;
+  const code=document.getElementById('codeEditor').value;
+  let out='';
+  pyodide.setStdout({batched:s=>{out+=s+'\n';}});
+  pyodide.setStderr({batched:s=>{out+='❌ '+s+'\n';}});
+  try{await pyodide.runPythonAsync(code);}catch(e){out='ERROR:'+e.message;}
+  setOutput(out||'(no output)','');
+
+  const id=currentProblem.id;
+  attemptCount[id]=(attemptCount[id]||0)+1;
+  updateDescDots();
+
+  const passed=currentProblem.check&&currentProblem.check(out.trim());
+  if(passed){
+    showFeedback('correct','🎉 Correct! You nailed it!');
+    markSolved(id);updateProgress();renderBadges();renderProbList();
+    confetti();
+    document.getElementById('modalMsg').textContent='You solved "'+currentProblem.name+'"! 🎊';
+    document.getElementById('successModal').classList.add('open');
+    document.getElementById('submitBtn').disabled=true;
+    document.getElementById('solutionBtn').classList.add('visible');
+    buildDescPanel(); // refresh solved badge
+  } else {
+    const left=3-attemptCount[id];
+    if(left>0){
+      showFeedback('wrong','❌ Not quite! '+
+        (left===1?'💡 Last attempt — solution unlocks next!':left+' attempts left. Read the hint?'));
+    } else {
+      showFeedback('wrong','❌ No worries — check the Solution below to see how it works!');
+      showSolutionBtn();
+    }
+  }
+}
+
+function showFeedback(type,msg){
+  const s=document.getElementById('feedbackStrip');
+  s.className='feedback-strip show fs-'+(type==='correct'?'correct':'wrong');
+  s.innerHTML=(type==='correct'?'✅ ':'❌ ')+msg;
+  if(type!=='correct')setTimeout(()=>s.classList.remove('show'),5000);
+}
+
+function showHint(){
+  if(!currentProblem)return;
+  const s=document.getElementById('hintStrip');
+  if(s.classList.contains('show')){s.classList.remove('show');return;}
+  s.innerHTML='💡 <strong>Hint:</strong> '+(currentProblem.hint||'Think step by step!');
+  s.classList.add('show');
+}
+
+function toggleSolution(){
+  const panel=document.getElementById('solutionStrip');
+  if(panel.classList.contains('open')){panel.classList.remove('open');return;}
+  if(currentProblem&&currentProblem.solution)
+    document.getElementById('solutionCode').textContent=currentProblem.solution;
+  panel.classList.add('open');
+}
+function showSolutionBtn(){
+  const b=document.getElementById('solutionBtnTop');
+  if(b)b.style.display='inline-flex';
+}
+function hideSolutionBtn(){
+  const b=document.getElementById('solutionBtnTop');
+  if(b)b.style.display='none';
+}
+
+function clearOutput(){setOutput('','');}
+function setOutput(text,cls){
+  const b=document.getElementById('outputBox');
+  b.textContent=text; b.className=cls||'';
+}
+function closeModal(){document.getElementById('successModal').classList.remove('open');}
+function toggleHint(){}
+function resetCode(){
+  if(!currentProblem)return;
+  document.getElementById('codeEditor').value=currentProblem.starter;
+  setOutput('','');
+  document.getElementById('feedbackStrip').className='feedback-strip';
+  document.getElementById('hintStrip').className='feedback-strip fs-hint';
+  document.getElementById('solutionStrip').classList.remove('open');
+  document.getElementById('submitBtn').disabled=true;
+}
+
+// ===== LESSONS // ===== LESSONS // ===== LESSONS (20) =====
+const LESSONS=[
+{title:'🐍 What is Python?',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A computer is incredibly powerful but completely dumb — it only does exactly what it is told. Python is how we give it friendly instructions that read almost like English!</div><p class="lesson-intro">Python was created by <strong>Guido van Rossum</strong> in 1991, named after the comedy show Monty Python's Flying Circus — not a snake! It is the <strong>#1 most popular language</strong> in the world for students and professionals alike.</p><div class="tip-box"><strong>🌍 Python powers:</strong> ChatGPT &amp; AI • Instagram • NASA &amp; SpaceX • Spotify • YouTube • Medical scan analysis</div><div class="analogy-box"><strong>🔤 Compare Hello World:</strong><br>Java: <code>System.out.println("Hello");</code><br>C++: <code>std::cout &lt;&lt; "Hello";</code><br>Python: <code>print("Hello")</code><br><br>Python wins on simplicity every time!</div><div class="tip-box"><strong>💡 Key facts:</strong><br>• Files end in <code>.py</code> &nbsp;• Completely FREE &nbsp;• Runs everywhere &nbsp;• PyQuest runs it in your browser!</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. Who created Python?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Bill Gates</button><button class="qopt" onclick="qa(this,true)">Guido van Rossum</button><button class="qopt" onclick="qa(this,false)">Elon Musk</button></div></div><div class="quiz-q"><p>2. Python was named after...</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">A snake</button><button class="qopt" onclick="qa(this,true)">A comedy TV show</button><button class="qopt" onclick="qa(this,false)">A scientist</button></div></div><div class="quiz-q"><p>3. Python files end in...</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">.txt</button><button class="qopt" onclick="qa(this,false)">.java</button><button class="qopt" onclick="qa(this,true)">.py</button></div></div></div>`},
+{title:'🖨️ print() — Your Very First Command',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> <code>print()</code> is Python's megaphone 📢. Whatever you put inside the brackets gets displayed on the screen. Every programmer's first program uses print!</div><div class="code-block"><span class="fn">print</span>(<span class="str">"Hello, World!"</span>)     <span class="cmt"># Hello, World!</span>
+<span class="fn">print</span>(<span class="str">"I love Python! 🐍"</span>)  <span class="cmt"># I love Python! 🐍</span>
+<span class="fn">print</span>(<span class="num">42</span>)                <span class="cmt"># 42</span>
+<span class="fn">print</span>(<span class="num">3.14</span>)              <span class="cmt"># 3.14</span>
+<span class="fn">print</span>()                 <span class="cmt"># blank line</span></div><div class="tip-box"><strong>💡 Print multiple items with commas — Python adds a space:</strong></div><div class="code-block"><span class="fn">print</span>(<span class="str">"My name is"</span>, <span class="str">"Arjun"</span>)   <span class="cmt"># My name is Arjun</span>
+<span class="fn">print</span>(<span class="str">"Age:"</span>, <span class="num">12</span>)             <span class="cmt"># Age: 12</span>
+<span class="fn">print</span>(<span class="num">10</span> + <span class="num">20</span>)              <span class="cmt"># 30</span></div><div class="tip-box"><strong>🎨 Control the ending with end= :</strong></div><div class="code-block"><span class="fn">print</span>(<span class="str">"Hello"</span>, end=<span class="str">" "</span>)
+<span class="fn">print</span>(<span class="str">"World!"</span>)    <span class="cmt"># Hello World! (same line)</span>
+<span class="fn">print</span>(<span class="str">"A"</span>, <span class="str">"B"</span>, <span class="str">"C"</span>, sep=<span class="str">"-"</span>)  <span class="cmt"># A-B-C</span></div><div class="warn-box"><strong>⚠️ Most common mistake — forgetting brackets!</strong><br><code>print "hello"</code> → ❌ SyntaxError<br><code>print("hello")</code> → ✅ Correct</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What does <code>print("Hi", "there")</code> output?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Hithere</button><button class="qopt" onclick="qa(this,true)">Hi there</button><button class="qopt" onclick="qa(this,false)">Hi,there</button></div></div><div class="quiz-q"><p>2. What does empty <code>print()</code> do?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Error</button><button class="qopt" onclick="qa(this,true)">Prints a blank line</button><button class="qopt" onclick="qa(this,false)">Prints None</button></div></div><div class="quiz-q"><p>3. What does <code>print(5 + 3)</code> output?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">5 + 3</button><button class="qopt" onclick="qa(this,true)">8</button><button class="qopt" onclick="qa(this,false)">"8"</button></div></div></div>`},
+{title:'💬 Comments — Notes in Your Code',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> Comments are sticky notes 📝 in your code. Python completely ignores them — they exist purely for humans to understand what the code does.</div><div class="code-block"><span class="cmt"># Single line comment — Python ignores this</span>
+<span class="fn">print</span>(<span class="str">"Hello!"</span>)  <span class="cmt"># inline comment</span>
+<span class="cmt"># Step 1: Store the temperature</span>
+temp = <span class="num">100</span></div><div class="tip-box"><strong>📝 Multi-line comments with triple quotes:</strong></div><div class="code-block"><span class="str">"""
+Author: Arjun
+Date: 2025
+This program converts temperatures.
+"""</span>
+<span class="fn">print</span>(<span class="str">"Converting..."</span>)</div><div class="tip-box"><strong>💡 Temporarily disable code:</strong></div><div class="code-block">x = <span class="num">10</span>
+<span class="cmt"># print(x * 2)   ← disabled</span>
+<span class="fn">print</span>(x + <span class="num">5</span>)    <span class="cmt"># 15</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What symbol starts a comment?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">//</button><button class="qopt" onclick="qa(this,true)">#</button><button class="qopt" onclick="qa(this,false)">/*</button></div></div><div class="quiz-q"><p>2. Does Python run commented code?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Yes</button><button class="qopt" onclick="qa(this,true)">No, it ignores them</button></div></div></div>`},
+{title:'🗃️ Variables — Storing Information',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A variable is a labelled storage box 📦. Give it a name, put something inside, and call it by name whenever you need it. You can change what is inside any time.</div><div class="code-block">name = <span class="str">"Priya"</span>         <span class="cmt"># text</span>
+age = <span class="num">12</span>             <span class="cmt"># whole number</span>
+height = <span class="num">1.52</span>        <span class="cmt"># decimal</span>
+is_student = <span class="kw">True</span>   <span class="cmt"># True or False</span>
+<span class="fn">print</span>(name)  <span class="cmt"># Priya</span>
+<span class="fn">print</span>(age)   <span class="cmt"># 12</span></div><div class="tip-box"><strong>🔄 Variables can change:</strong></div><div class="code-block">score = <span class="num">0</span>
+score = <span class="num">10</span>
+score = score + <span class="num">5</span>
+<span class="fn">print</span>(score)    <span class="cmt"># 15</span></div><div class="tip-box"><strong>📝 Naming rules:</strong><br>✅ <code>my_name</code> ✅ <code>score2</code> ✅ <code>playerScore</code><br>❌ <code>2score</code> (starts with number) ❌ <code>my name</code> (space) ❌ <code>for</code> (reserved word)</div><div class="code-block">x, y, z = <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>   <span class="cmt"># multiple assignment</span>
+<span class="fn">print</span>(x, y, z)       <span class="cmt"># 1 2 3</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. Which name is valid?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">2name</button><button class="qopt" onclick="qa(this,false)">my name</button><button class="qopt" onclick="qa(this,true)">my_name</button></div></div><div class="quiz-q"><p>2. What prints?<br><code class="qcode">x = 5
+x = x + 3
+print(x)</code></p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">5</button><button class="qopt" onclick="qa(this,true)">8</button><button class="qopt" onclick="qa(this,false)">x+3</button></div></div><div class="quiz-q"><p>3. Can a variable change after being set?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">Yes</button><button class="qopt" onclick="qa(this,false)">No</button></div></div></div>`},
+{title:'🔢 Data Types',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> Just like boxes come in different shapes for different things (shoe box, lunch box), Python has different types for different kinds of data.</div><div class="code-block"><span class="cmt"># str — text (always in quotes)</span>
+name = <span class="str">"Rohan"</span>
+<span class="cmt"># int — whole numbers</span>
+age = <span class="num">13</span>
+floors = <span class="num">-5</span>
+<span class="cmt"># float — decimals</span>
+height = <span class="num">1.65</span>
+<span class="cmt"># bool — only True or False</span>
+passed = <span class="kw">True</span>
+<span class="fn">print</span>(<span class="fn">type</span>(name))    <span class="cmt"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(age))     <span class="cmt"># &lt;class 'int'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(height))  <span class="cmt"># &lt;class 'float'&gt;</span></div><div class="tip-box"><strong>🔄 Type Conversion:</strong></div><div class="code-block"><span class="fn">int</span>(<span class="str">"42"</span>)      <span class="cmt"># "42" → 42</span>
+<span class="fn">float</span>(<span class="str">"3.14"</span>) <span class="cmt"># "3.14" → 3.14</span>
+<span class="fn">str</span>(<span class="num">100</span>)      <span class="cmt"># 100 → "100"</span>
+<span class="fn">int</span>(<span class="num">9.9</span>)      <span class="cmt"># 9.9 → 9 (truncates!)</span></div><div class="warn-box"><strong>⚠️ Cannot convert text that is not a number!</strong><br><code>int("hello")</code> → ❌ ValueError</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What type is <code>42</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">str</button><button class="qopt" onclick="qa(this,true)">int</button><button class="qopt" onclick="qa(this,false)">float</button></div></div><div class="quiz-q"><p>2. What type is <code>"42"</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">str</button><button class="qopt" onclick="qa(this,false)">int</button><button class="qopt" onclick="qa(this,false)">bool</button></div></div><div class="quiz-q"><p>3. What does <code>int(7.9)</code> return?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">8</button><button class="qopt" onclick="qa(this,true)">7</button><button class="qopt" onclick="qa(this,false)">7.9</button></div></div></div>`},
+{title:'➕ Operators — Python as a Calculator',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> Python is the world's most powerful calculator. It does everything your school calculator does — plus some extra secret operations that are incredibly useful in coding!</div><div class="code-block"><span class="fn">print</span>(<span class="num">10</span> + <span class="num">3</span>)    <span class="cmt"># 13   Addition</span>
+<span class="fn">print</span>(<span class="num">10</span> - <span class="num">3</span>)    <span class="cmt"># 7    Subtraction</span>
+<span class="fn">print</span>(<span class="num">10</span> * <span class="num">3</span>)    <span class="cmt"># 30   Multiplication</span>
+<span class="fn">print</span>(<span class="num">10</span> / <span class="num">3</span>)    <span class="cmt"># 3.333 Division (always float!)</span>
+<span class="fn">print</span>(<span class="num">10</span> // <span class="num">3</span>)   <span class="cmt"># 3    Floor Division (no decimal)</span>
+<span class="fn">print</span>(<span class="num">10</span> % <span class="num">3</span>)    <span class="cmt"># 1    Modulo (REMAINDER)</span>
+<span class="fn">print</span>(<span class="num">2</span> ** <span class="num">8</span>)    <span class="cmt"># 256  Exponent (2 to the power 8)</span></div><div class="tip-box"><strong>⭐ The % (Modulo) operator is magic in programming!</strong><br><code>10 % 3 = 1</code> because 3 goes into 10 three times (=9), leftover = 1.<br>Use it to: check even/odd (<code>n%2==0</code>), FizzBuzz, clock arithmetic.</div><div class="tip-box"><strong>🔧 Shortcut operators:</strong></div><div class="code-block">score = <span class="num">10</span>
+score += <span class="num">5</span>   <span class="cmt"># = score + 5 → 15</span>
+score -= <span class="num">3</span>   <span class="cmt"># = score - 3 → 12</span>
+score *= <span class="num">2</span>   <span class="cmt"># = score * 2 → 24</span>
+score **= <span class="num">2</span>  <span class="cmt"># = score ** 2 → 576</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What is <code>17 % 5</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">3</button><button class="qopt" onclick="qa(this,true)">2</button><button class="qopt" onclick="qa(this,false)">4</button></div></div><div class="quiz-q"><p>2. What is <code>2 ** 10</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">20</button><button class="qopt" onclick="qa(this,true)">1024</button><button class="qopt" onclick="qa(this,false)">200</button></div></div><div class="quiz-q"><p>3. What is <code>9 // 2</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">4.5</button><button class="qopt" onclick="qa(this,true)">4</button><button class="qopt" onclick="qa(this,false)">5</button></div></div></div>`},
+{title:'🔤 Strings — Working with Text',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A string is like a necklace of character-beads, each with a position number (index) starting at 0. Count them, cut the necklace, reverse it — all with Python's string tools.</div><div class="code-block">a = <span class="str">"Hello"</span>           <span class="cmt"># double quotes</span>
+b = <span class="str">'World'</span>           <span class="cmt"># single quotes — same thing!</span>
+full = <span class="str">"Priya"</span> + <span class="str">" "</span> + <span class="str">"Reddy"</span>   <span class="cmt"># "Priya Reddy"</span>
+laugh = <span class="str">"Ha"</span> * <span class="num">3</span>               <span class="cmt"># "HaHaHa"</span>
+word = <span class="str">"Python"</span>
+<span class="fn">print</span>(<span class="fn">len</span>(word))    <span class="cmt"># 6</span>
+<span class="fn">print</span>(word[<span class="num">0</span>])     <span class="cmt"># P (first — index 0!)</span>
+<span class="fn">print</span>(word[-<span class="num">1</span>])    <span class="cmt"># n (last)</span>
+<span class="fn">print</span>(word[<span class="num">2</span>:<span class="num">5</span>])   <span class="cmt"># tho (slicing)</span>
+<span class="fn">print</span>(word[::-<span class="num">1</span>])  <span class="cmt"># nohtyP (reversed!)</span></div><div class="tip-box"><strong>🛠️ String methods:</strong></div><div class="code-block">s = <span class="str">"hello world"</span>
+<span class="fn">print</span>(s.upper())           <span class="cmt"># HELLO WORLD</span>
+<span class="fn">print</span>(s.title())           <span class="cmt"># Hello World</span>
+<span class="fn">print</span>(s.replace(<span class="str">"hello"</span>,<span class="str">"hi"</span>))  <span class="cmt"># hi world</span>
+<span class="fn">print</span>(s.split())           <span class="cmt"># ["hello","world"]</span>
+<span class="fn">print</span>(<span class="str">"world"</span> <span class="kw">in</span> s)        <span class="cmt"># True</span></div><div class="tip-box"><strong>🎨 f-strings — cleanest way to mix variables and text:</strong></div><div class="code-block">name = <span class="str">"Arjun"</span>; age = <span class="num">12</span>
+<span class="fn">print</span>(<span class="str">f"I am {name}, age {age}"</span>)
+<span class="fn">print</span>(<span class="str">f"Next year: {age+1}"</span>)
+<span class="fn">print</span>(<span class="str">f"Pi: {3.14159:.2f}"</span>)   <span class="cmt"># Pi: 3.14</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What is <code>"Ha" * 3</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Ha3</button><button class="qopt" onclick="qa(this,true)">HaHaHa</button><button class="qopt" onclick="qa(this,false)">Ha Ha Ha</button></div></div><div class="quiz-q"><p>2. What is <code>"Python"[0]</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">P</button><button class="qopt" onclick="qa(this,false)">y</button><button class="qopt" onclick="qa(this,false)">1</button></div></div><div class="quiz-q"><p>3. What does <code>"hello".upper()</code> return?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">HELLO</button><button class="qopt" onclick="qa(this,false)">Hello</button><button class="qopt" onclick="qa(this,false)">hello</button></div></div></div>`},
+{title:'✅ Booleans & Comparisons',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A boolean is a light switch — ON (True) or OFF (False). Every comparison you make produces one of these two values. They power all decisions in your programs.</div><div class="code-block"><span class="fn">print</span>(<span class="num">5</span> == <span class="num">5</span>)     <span class="cmt"># True  — equal to</span>
+<span class="fn">print</span>(<span class="num">5</span> != <span class="num">3</span>)     <span class="cmt"># True  — not equal</span>
+<span class="fn">print</span>(<span class="num">10</span> > <span class="num">5</span>)     <span class="cmt"># True  — greater than</span>
+<span class="fn">print</span>(<span class="num">10</span> < <span class="num">5</span>)     <span class="cmt"># False — less than</span>
+<span class="fn">print</span>(<span class="num">10</span> >= <span class="num">10</span>)   <span class="cmt"># True  — greater or equal</span>
+<span class="fn">print</span>(<span class="num">10</span> <= <span class="num">9</span>)    <span class="cmt"># False — less or equal</span></div><div class="tip-box"><strong>🔗 Logical operators — combine conditions:</strong></div><div class="code-block"><span class="fn">print</span>(<span class="kw">True</span> <span class="kw">and</span> <span class="kw">True</span>)    <span class="cmt"># True (both must be True)</span>
+<span class="fn">print</span>(<span class="kw">True</span> <span class="kw">and</span> <span class="kw">False</span>)   <span class="cmt"># False</span>
+<span class="fn">print</span>(<span class="kw">True</span> <span class="kw">or</span> <span class="kw">False</span>)    <span class="cmt"># True (one is enough)</span>
+<span class="fn">print</span>(<span class="kw">not</span> <span class="kw">True</span>)          <span class="cmt"># False</span></div><div class="warn-box"><strong>⚠️ = vs == — most common beginner mistake!</strong><br><code>x = 5</code> → assigns (puts 5 in box x)<br><code>x == 5</code> → compares (asks "is x equal to 5?")</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What is <code>True and False</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">True</button><button class="qopt" onclick="qa(this,true)">False</button></div></div><div class="quiz-q"><p>2. What is <code>False or True</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">True</button><button class="qopt" onclick="qa(this,false)">False</button></div></div><div class="quiz-q"><p>3. What is <code>not (5 > 3)</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">True</button><button class="qopt" onclick="qa(this,true)">False</button></div></div></div>`},
+{title:'⌨️ User Input',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> <code>input()</code> is your program asking a question and waiting. The user types an answer, presses Enter, and Python stores it for you to use.</div><div class="code-block">name = <span class="fn">input</span>(<span class="str">"What is your name? "</span>)
+<span class="fn">print</span>(<span class="str">f"Hello, {name}!"</span>)</div><div class="warn-box"><strong>⚠️ CRITICAL: input() ALWAYS returns a string!</strong><br>Convert with int() or float() before doing maths!</div><div class="code-block"><span class="cmt"># Wrong!</span>
+age = <span class="fn">input</span>(<span class="str">"Age: "</span>)
+<span class="fn">print</span>(age + <span class="num">10</span>)   <span class="cmt"># ❌ Error</span>
+<span class="cmt"># Correct!</span>
+age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Age: "</span>))
+<span class="fn">print</span>(age + <span class="num">10</span>)   <span class="cmt"># ✅ Works!</span>
+price = <span class="fn">float</span>(<span class="fn">input</span>(<span class="str">"Price: "</span>))
+<span class="fn">print</span>(<span class="str">f"With tax: {price * 1.18:.2f}"</span>)</div><div class="tip-box"><strong>📝 Note for PyQuest:</strong> In the browser, input() does not work interactively. Use hardcoded values for challenges. On your own computer, input() works perfectly!</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What type does input() always return?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">int</button><button class="qopt" onclick="qa(this,true)">str</button><button class="qopt" onclick="qa(this,false)">float</button></div></div><div class="quiz-q"><p>2. To use input() for maths, use...</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">int(input(...))</button><button class="qopt" onclick="qa(this,false)">input(int(...))</button><button class="qopt" onclick="qa(this,false)">Just input()</button></div></div></div>`},
+{title:'🔀 if / elif / else — Making Decisions',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> if/elif/else is a choose-your-own-adventure book. IF this → do this. ELSE IF that → do that. ELSE → do this instead. Python checks top to bottom and stops at the first True condition.</div><div class="code-block">marks = <span class="num">82</span>
+<span class="kw">if</span> marks >= <span class="num">90</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: A 🌟"</span>)
+<span class="kw">elif</span> marks >= <span class="num">75</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: B 😊"</span>)    <span class="cmt"># this runs!</span>
+<span class="kw">elif</span> marks >= <span class="num">60</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: C 😐"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Grade: F 😢"</span>)</div><div class="warn-box"><strong>⚠️ Two critical rules:</strong><br>1. Every if/elif/else line MUST end with <code>:</code><br>2. Code inside MUST be indented (4 spaces). Python uses indentation — not brackets!</div><div class="tip-box"><strong>💡 Nested conditions:</strong></div><div class="code-block">age = <span class="num">20</span>; has_id = <span class="kw">True</span>
+<span class="kw">if</span> age >= <span class="num">18</span> <span class="kw">and</span> has_id:
+    <span class="fn">print</span>(<span class="str">"Welcome! ✅"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Entry denied 🚫"</span>)</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What must end every if/elif/else line?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">;</button><button class="qopt" onclick="qa(this,true)">:</button><button class="qopt" onclick="qa(this,false)">{</button></div></div><div class="quiz-q"><p>2. If marks=72, what grade prints? (if>=90:A, elif>=75:B, elif>=60:C, else:F)</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">A</button><button class="qopt" onclick="qa(this,false)">B</button><button class="qopt" onclick="qa(this,true)">C</button><button class="qopt" onclick="qa(this,false)">F</button></div></div><div class="quiz-q"><p>3. When does the else block run?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Always</button><button class="qopt" onclick="qa(this,true)">When all conditions above are False</button><button class="qopt" onclick="qa(this,false)">Never</button></div></div></div>`},
+{title:'🔁 for Loops — Repeating Actions',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A for loop is like a teacher calling roll. They go through every name in the register and call each one. Python does the same — goes through every item in a sequence, one by one, automatically.</div><div class="code-block"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(i)             <span class="cmt"># 0, 1, 2, 3, 4</span>
+fruits = [<span class="str">"apple"</span>, <span class="str">"mango"</span>, <span class="str">"banana"</span>]
+<span class="kw">for</span> fruit <span class="kw">in</span> fruits:
+    <span class="fn">print</span>(fruit)
+<span class="kw">for</span> letter <span class="kw">in</span> <span class="str">"Python"</span>:
+    <span class="fn">print</span>(letter, end=<span class="str">"-"</span>)    <span class="cmt"># P-y-t-h-o-n-</span></div><div class="tip-box"><strong>🔢 range() — your loop counter machine:</strong></div><div class="code-block"><span class="fn">range</span>(<span class="num">5</span>)           <span class="cmt"># 0,1,2,3,4</span>
+<span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>)        <span class="cmt"># 1,2,3,4,5</span>
+<span class="fn">range</span>(<span class="num">10</span>, <span class="num">0</span>, -<span class="num">1</span>)   <span class="cmt"># 10,9,...,1 (backwards!)</span>
+<span class="fn">range</span>(<span class="num">0</span>, <span class="num">20</span>, <span class="num">2</span>)    <span class="cmt"># 0,2,4,...,18 (step 2)</span></div><div class="code-block"><span class="cmt"># Accumulator pattern</span>
+total = <span class="num">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">101</span>):
+    total += i
+<span class="fn">print</span>(total)    <span class="cmt"># 5050</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. How many times does <code>for i in range(4):</code> run?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">3</button><button class="qopt" onclick="qa(this,true)">4</button><button class="qopt" onclick="qa(this,false)">5</button></div></div><div class="quiz-q"><p>2. What does <code>range(1, 6)</code> produce?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">1,2,3,4,5,6</button><button class="qopt" onclick="qa(this,true)">1,2,3,4,5</button><button class="qopt" onclick="qa(this,false)">0,1,2,3,4,5</button></div></div><div class="quiz-q"><p>3. What does <code>range(5,0,-1)</code> produce?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">5,4,3,2,1</button><button class="qopt" onclick="qa(this,false)">0,1,2,3,4</button><button class="qopt" onclick="qa(this,false)">5,4,3,2,1,0</button></div></div></div>`},
+{title:'🔄 while Loops, break & continue',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A while loop is like eating from a plate — WHILE there is food, keep eating. break is the fire alarm 🚨 (stop everything!). continue is the skip button ⏭️ (skip this one, go to next).</div><div class="code-block">count = <span class="num">1</span>
+<span class="kw">while</span> count <= <span class="num">5</span>:
+    <span class="fn">print</span>(<span class="str">f"Count: {count}"</span>)
+    count += <span class="num">1</span>    <span class="cmt"># MUST update or infinite loop!</span></div><div class="warn-box"><strong>⚠️ Infinite Loop!</strong> If the condition never becomes False, the loop runs forever. Always update your variable inside the loop!</div><div class="tip-box"><strong>💡 for vs while:</strong><br>Use <code>for</code> when you know exactly how many times.<br>Use <code>while</code> when you loop until something happens.</div><div class="code-block"><span class="cmt"># break — exit loop early</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">10</span>):
+    <span class="kw">if</span> i == <span class="num">5</span>:
+        <span class="kw">break</span>
+    <span class="fn">print</span>(i)    <span class="cmt"># 1 2 3 4</span>
+<span class="cmt"># continue — skip this iteration</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="kw">if</span> i == <span class="num">3</span>:
+        <span class="kw">continue</span>
+    <span class="fn">print</span>(i)    <span class="cmt"># 1 2 4 5</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. How many times does this print?<br><code class="qcode">x=3
+while x>0:
+    print(x)
+    x-=1</code></p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">2</button><button class="qopt" onclick="qa(this,true)">3</button><button class="qopt" onclick="qa(this,false)">4</button></div></div><div class="quiz-q"><p>2. What does break do?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">Exits the loop completely</button><button class="qopt" onclick="qa(this,false)">Skips one iteration</button></div></div><div class="quiz-q"><p>3. What does continue do?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Exits the loop</button><button class="qopt" onclick="qa(this,true)">Skips to next iteration</button></div></div></div>`},
+{title:'📋 Lists — Complete Guide',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A list is a numbered shelf. Shelf 0 has the first item, shelf 1 the second. Add, remove, rearrange — completely flexible!</div><div class="code-block">fruits = [<span class="str">"apple"</span>, <span class="str">"mango"</span>, <span class="str">"banana"</span>]
+<span class="fn">print</span>(fruits[<span class="num">0</span>])     <span class="cmt"># apple</span>
+<span class="fn">print</span>(fruits[-<span class="num">1</span>])    <span class="cmt"># banana (last)</span>
+<span class="fn">print</span>(<span class="fn">len</span>(fruits))    <span class="cmt"># 3</span>
+<span class="fn">print</span>(fruits[<span class="num">1</span>:<span class="num">3</span>])   <span class="cmt"># ["mango","banana"] slicing</span>
+<span class="fn">print</span>(fruits[::-<span class="num">1</span>])  <span class="cmt"># reversed</span></div><div class="tip-box"><strong>🔧 Modifying lists:</strong></div><div class="code-block">fruits.append(<span class="str">"grape"</span>)    <span class="cmt"># add to end</span>
+fruits.insert(<span class="num">1</span>, <span class="str">"kiwi"</span>)  <span class="cmt"># add at index 1</span>
+fruits.remove(<span class="str">"apple"</span>)   <span class="cmt"># remove by value</span>
+fruits.pop()              <span class="cmt"># remove last</span>
+fruits.sort()             <span class="cmt"># sort A-Z</span>
+fruits.reverse()          <span class="cmt"># flip order</span>
+fruits[<span class="num">0</span>] = <span class="str">"pear"</span>       <span class="cmt"># change item</span></div><div class="code-block">nums = [<span class="num">5</span>, <span class="num">2</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>]
+<span class="fn">print</span>(<span class="fn">sum</span>(nums))     <span class="cmt"># 25</span>
+<span class="fn">print</span>(<span class="fn">max</span>(nums))     <span class="cmt"># 9</span>
+<span class="fn">print</span>(<span class="fn">min</span>(nums))     <span class="cmt"># 1</span>
+<span class="fn">print</span>(<span class="num">8</span> <span class="kw">in</span> nums)     <span class="cmt"># True</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What is <code>["a","b","c"][1]</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">a</button><button class="qopt" onclick="qa(this,true)">b</button><button class="qopt" onclick="qa(this,false)">c</button></div></div><div class="quiz-q"><p>2. How do you add to the end of a list?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">.append()</button><button class="qopt" onclick="qa(this,false)">.add()</button><button class="qopt" onclick="qa(this,false)">.push()</button></div></div><div class="quiz-q"><p>3. What is <code>len([10,20,30])</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">30</button><button class="qopt" onclick="qa(this,true)">3</button><button class="qopt" onclick="qa(this,false)">60</button></div></div></div>`},
+{title:'🗺️ Dictionaries',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A dictionary is like a contact book. Look up a name (key) to find a phone number (value). Every key is unique — no duplicate entries.</div><div class="code-block">student = {
+    <span class="str">"name"</span>: <span class="str">"Priya"</span>,
+    <span class="str">"age"</span>: <span class="num">12</span>,
+    <span class="str">"score"</span>: <span class="num">95</span>
+}
+<span class="fn">print</span>(student[<span class="str">"name"</span>])                 <span class="cmt"># Priya</span>
+<span class="fn">print</span>(student.get(<span class="str">"city"</span>, <span class="str">"Unknown"</span>))  <span class="cmt"># Unknown (safe)</span>
+student[<span class="str">"age"</span>] = <span class="num">13</span>           <span class="cmt"># update</span>
+student[<span class="str">"city"</span>] = <span class="str">"Hyderabad"</span> <span class="cmt"># add new</span>
+<span class="kw">del</span> student[<span class="str">"score"</span>]          <span class="cmt"># delete</span>
+<span class="kw">for</span> key, val <span class="kw">in</span> student.items():
+    <span class="fn">print</span>(<span class="str">f"{key}: {val}"</span>)</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. How do you access a value?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">dict["key"]</button><button class="qopt" onclick="qa(this,false)">dict(key)</button><button class="qopt" onclick="qa(this,false)">dict.key()</button></div></div><div class="quiz-q"><p>2. Can a dict have duplicate keys?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Yes</button><button class="qopt" onclick="qa(this,true)">No — keys must be unique</button></div></div></div>`},
+{title:'📚 Tuples & Sets',content:`<div class="analogy-box"><strong>Tuples:</strong> Written in pen — once created, cannot be changed. Use for data that should never change (coordinates, days of week).<br><br><strong>Sets:</strong> A bag that automatically rejects duplicates. Perfect for getting unique values.</div><div class="code-block"><span class="cmt"># Tuples — parentheses</span>
+coords = (<span class="num">17.38</span>, <span class="num">78.47</span>)
+lat, lng = coords    <span class="cmt"># unpacking!</span>
+<span class="fn">print</span>(lat, lng)
+<span class="cmt"># Sets — curly braces</span>
+unique = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">1</span>}
+<span class="fn">print</span>(unique)         <span class="cmt"># {1, 2, 3}</span>
+with_dupes = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">3</span>]
+clean = <span class="fn">list</span>(<span class="fn">set</span>(with_dupes))
+<span class="cmt"># Set operations</span>
+a = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>}; b = {<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>}
+<span class="fn">print</span>(a | b)    <span class="cmt"># {1,2,3,4} union</span>
+<span class="fn">print</span>(a & b)    <span class="cmt"># {2,3} intersection</span>
+<span class="fn">print</span>(a - b)    <span class="cmt"># {1} difference</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What does <code>{1,2,2,3}</code> store?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,true)">{1,2,3}</button><button class="qopt" onclick="qa(this,false)">{1,2,2,3}</button><button class="qopt" onclick="qa(this,false)">Error</button></div></div><div class="quiz-q"><p>2. Can you change a tuple?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Yes</button><button class="qopt" onclick="qa(this,true)">No</button></div></div></div>`},
+{title:'⚙️ Functions — Reusable Code',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A function is a recipe 🍳. Write it once, use it unlimited times. Give it ingredients (parameters), get a result (return value). No more copy-pasting the same code!</div><div class="code-block"><span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="fn">print</span>(<span class="str">f"Hello, {name}! 👋"</span>)
+<span class="fn">greet</span>(<span class="str">"Arjun"</span>)   <span class="cmt"># Hello, Arjun! 👋</span>
+<span class="fn">greet</span>(<span class="str">"Priya"</span>)   <span class="cmt"># Hello, Priya! 👋</span>
+<span class="cmt"># Return a value</span>
+<span class="kw">def</span> <span class="fn">add</span>(a, b):
+    <span class="kw">return</span> a + b
+<span class="fn">print</span>(<span class="fn">add</span>(<span class="num">5</span>, <span class="num">3</span>))      <span class="cmt"># 8</span>
+<span class="fn">print</span>(<span class="fn">add</span>(<span class="num">10</span>, <span class="num">20</span>))    <span class="cmt"># 30</span>
+<span class="cmt"># Default parameters</span>
+<span class="kw">def</span> <span class="fn">power</span>(base, exp=<span class="num">2</span>):
+    <span class="kw">return</span> base ** exp
+<span class="fn">print</span>(<span class="fn">power</span>(<span class="num">5</span>))        <span class="cmt"># 25 (5²)</span>
+<span class="fn">print</span>(<span class="fn">power</span>(<span class="num">2</span>, <span class="num">10</span>))    <span class="cmt"># 1024</span></div><div class="tip-box"><strong>💡 print vs return:</strong><br>print → shows on screen only.<br>return → sends value back so you can store it, do maths with it, pass it elsewhere.</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What keyword defines a function?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">function</button><button class="qopt" onclick="qa(this,true)">def</button><button class="qopt" onclick="qa(this,false)">func</button></div></div><div class="quiz-q"><p>2. What does <code>def f(): return 7</code> → <code>print(f())</code> output?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">Nothing</button><button class="qopt" onclick="qa(this,true)">7</button><button class="qopt" onclick="qa(this,false)">f()</button></div></div><div class="quiz-q"><p>3. If <code>def f(x,y=10): return x+y</code>, what does <code>f(5)</code> give?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">5</button><button class="qopt" onclick="qa(this,true)">15</button><button class="qopt" onclick="qa(this,false)">Error</button></div></div></div>`},
+{title:'🎲 random & math Modules',content:`<div class="analogy-box"><strong>🧠 Modules are toolboxes you import.</strong> random is a dice factory 🎲. math is a scientific calculator upgrade 🔬. Unlock them with import.</div><div class="code-block"><span class="kw">import</span> random
+<span class="fn">print</span>(random.randint(<span class="num">1</span>, <span class="num">6</span>))        <span class="cmt"># random 1–6</span>
+<span class="fn">print</span>(random.random())                <span class="cmt"># float 0–1</span>
+fruits = [<span class="str">"apple"</span>, <span class="str">"mango"</span>, <span class="str">"banana"</span>]
+<span class="fn">print</span>(random.choice(fruits))          <span class="cmt"># random item</span>
+<span class="fn">print</span>(random.sample(fruits, <span class="num">2</span>))      <span class="cmt"># 2 unique picks</span>
+cards = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+random.shuffle(cards)
+<span class="fn">print</span>(cards)</div><div class="code-block"><span class="kw">import</span> math
+<span class="fn">print</span>(math.pi)              <span class="cmt"># 3.14159...</span>
+<span class="fn">print</span>(math.sqrt(<span class="num">144</span>))      <span class="cmt"># 12.0</span>
+<span class="fn">print</span>(math.floor(<span class="num">9.8</span>))    <span class="cmt"># 9  (round down)</span>
+<span class="fn">print</span>(math.ceil(<span class="num">9.2</span>))     <span class="cmt"># 10 (round up)</span>
+<span class="fn">print</span>(math.factorial(<span class="num">5</span>))  <span class="cmt"># 120</span>
+<span class="fn">print</span>(math.pow(<span class="num">2</span>, <span class="num">10</span>))    <span class="cmt"># 1024.0</span></div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. What does <code>random.randint(1,6)</code> give?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">1 to 5</button><button class="qopt" onclick="qa(this,true)">1 to 6 inclusive</button><button class="qopt" onclick="qa(this,false)">0 to 6</button></div></div><div class="quiz-q"><p>2. What is <code>math.sqrt(81)</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">81</button><button class="qopt" onclick="qa(this,true)">9.0</button><button class="qopt" onclick="qa(this,false)">9</button></div></div><div class="quiz-q"><p>3. What is <code>math.floor(7.9)</code>?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">8</button><button class="qopt" onclick="qa(this,true)">7</button><button class="qopt" onclick="qa(this,false)">7.9</button></div></div></div>`},
+{title:'🌀 Nested Loops & Patterns',content:`<div class="analogy-box"><strong>🧠 Think of it like this:</strong> A nested loop is like a clock. The hour hand (outer loop) moves once. For every hour-move, the minute hand (inner loop) completes all 60 moves. Inner loop runs completely for EACH outer loop step.</div><div class="code-block"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+        <span class="fn">print</span>(<span class="str">f"{i}x{j}={i*j}"</span>, end=<span class="str">"  "</span>)
+    <span class="fn">print</span>()</div><div class="tip-box"><strong>⭐ Star patterns:</strong></div><div class="code-block"><span class="cmt"># Triangle</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(<span class="str">"★"</span> * i)
+<span class="cmt"># Number pattern</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(*<span class="fn">range</span>(<span class="num">1</span>, i+<span class="num">1</span>))</div><div class="quiz-section"><h4>🧪 Quiz!</h4><div class="quiz-q"><p>1. If outer runs 3 times and inner 4 times, how many total inner iterations?</p><div class="quiz-opts"><button class="qopt" onclick="qa(this,false)">7</button><button class="qopt" onclick="qa(this,true)">12</button><button class="qopt" onclick="qa(this,false)">3</button></div></div></div>`},
+{title:'🌍 Python in Real Life',content:`<div class="analogy-box"><strong>🌟 You are learning the language of the future!</strong> Everything you have learned in PyQuest is the foundation of billion-dollar products used by billions of people every day.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0"><div style="background:#E8F5E9;border-radius:14px;padding:1rem;text-align:center"><div style="font-size:2rem">🤖</div><strong>AI / ChatGPT</strong><p style="font-size:.82rem;color:var(--muted);margin-top:.3rem">OpenAI builds everything with Python — including the AI you talk to</p></div><div style="background:#E3F2FD;border-radius:14px;padding:1rem;text-align:center"><div style="font-size:2rem">📸</div><strong>Instagram</strong><p style="font-size:.82rem;color:var(--muted);margin-top:.3rem">Handles 1 billion users daily with Python backend (Django)</p></div><div style="background:#FFF8E1;border-radius:14px;padding:1rem;text-align:center"><div style="font-size:2rem">🚀</div><strong>NASA & SpaceX</strong><p style="font-size:.82rem;color:var(--muted);margin-top:.3rem">Rocket telemetry, satellite data, mission planning</p></div><div style="background:#FCE4EC;border-radius:14px;padding:1rem;text-align:center"><div style="font-size:2rem">🎵</div><strong>Spotify</strong><p style="font-size:.82rem;color:var(--muted);margin-top:.3rem">The algorithm that recommends your next song is Python ML</p></div></div><div class="code-block"><span class="cmt"># With what you know RIGHT NOW, you can already:</span>
+marks = [<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>, <span class="num">96</span>, <span class="num">88</span>]
+<span class="fn">print</span>(<span class="str">f"Average: {sum(marks)/len(marks):.1f}"</span>)
+<span class="fn">print</span>(<span class="str">f"Highest: {max(marks)}"</span>)
+history = [<span class="str">"Python"</span>, <span class="str">"Loops"</span>, <span class="str">"Python"</span>, <span class="str">"Python"</span>]
+freq = {}
+<span class="kw">for</span> item <span class="kw">in</span> history:
+    freq[item] = freq.get(item, <span class="num">0</span>) + <span class="num">1</span>
+<span class="fn">print</span>(<span class="str">f"Recommend: {max(freq, key=freq.get)}"</span>)</div><div class="tip-box"><strong>🎯 Your Python roadmap:</strong><br>1. ✅ PyQuest basics — you are here!<br>2. Build CLI programs (calculators, games)<br>3. Learn Flask → your first website<br>4. Learn Pandas/NumPy → data science<br>5. Learn TensorFlow → build AI models<br>6. 🌟 Junior Developer job or your own startup!</div>`},
+];;
+
+function loadLesson(index){
+  currentLesson=index;
+  document.querySelectorAll('.sidebar-item').forEach((el,i)=>el.classList.toggle('active',i===index));
+  const l=LESSONS[index];
+  document.getElementById('learnContent').innerHTML=`<div class="lesson-card"><div class="lesson-title">${l.title}</div>${l.content}<div class="lesson-nav">${index>0?`<button class="btn-nav btn-prev" onclick="loadLesson(${index-1})">← Previous</button>`:''} ${index<LESSONS.length-1?`<button class="btn-nav btn-next" onclick="loadLesson(${index+1})">Next Lesson →</button>`:''}</div></div>`;
+  document.getElementById('learnContent').scrollTop=0;
+}
+function qa(btn,correct){
+  const opts=btn.parentElement.querySelectorAll('.qopt');
+  opts.forEach(o=>o.disabled=true);
+  if(correct){btn.classList.add('correct');btn.textContent+=' ✅';}
+  else{btn.classList.add('wrong');btn.textContent+=' ❌';opts.forEach(o=>{if(!o.classList.contains('wrong')&&!o.disabled)o.classList.add('correct');});}
+}
+
+
+// ===== SMART EDITOR =====
+function setupEditor(){
+  const ed = document.getElementById('codeEditor');
+  if(!ed) return;
+
+  ed.addEventListener('keydown', function(e){
+    const val = this.value;
+    const start = this.selectionStart;
+    const end   = this.selectionEnd;
+    const line  = getCurrentLine(val, start);
+    const indent = getIndent(line);
+
+    // ── TAB key → insert 4 spaces ──────────────────────────────────────────
+    if(e.key === 'Tab'){
+      e.preventDefault();
+      if(start !== end){
+        // Multi-line indent/unindent
+        const before = val.slice(0, start);
+        const selected = val.slice(start, end);
+        const after = val.slice(end);
+        if(e.shiftKey){
+          // Unindent: remove up to 4 leading spaces from each line
+          const dedented = selected.replace(/^    /gm, '');
+          insertAt(this, start, end, dedented);
+        } else {
+          // Indent: add 4 spaces to start of each line
+          const indented = selected.replace(/^/gm, '    ');
+          insertAt(this, start, end, indented);
+        }
+      } else {
+        // Single cursor: insert 4 spaces
+        insertAt(this, start, end, '    ');
+      }
+    }
+
+    // ── ENTER → auto-indent ────────────────────────────────────────────────
+    else if(e.key === 'Enter'){
+      e.preventDefault();
+      const trimmed = line.trimEnd();
+
+      // Increase indent after these Python block openers
+      const blockOpeners = /:\s*(#.*)?$/;
+      let newIndent = indent;
+      if(blockOpeners.test(trimmed)){
+        newIndent = indent + '    ';
+      }
+
+      // If previous line was blank (just indent), decrease indent
+      if(trimmed === ''){
+        newIndent = indent.slice(4) || '';
+      }
+
+      const insertion = '\n' + newIndent;
+      insertAt(this, start, end, insertion);
+    }
+
+    // ── BACKSPACE on indent ────────────────────────────────────────────────
+    else if(e.key === 'Backspace' && start === end){
+      // If cursor is at end of an all-spaces line prefix, delete 4 at once
+      const beforeCursor = val.slice(0, start);
+      const lastNewline  = beforeCursor.lastIndexOf('\n');
+      const colText      = beforeCursor.slice(lastNewline + 1);
+      if(colText.length > 0 && colText.match(/^[ ]+$/) && colText.length % 4 === 0){
+        e.preventDefault();
+        insertAt(this, start - 4, start, '');
+      }
+    }
+
+    // ── Auto-close brackets & quotes ──────────────────────────────────────
+    else if(!e.ctrlKey && !e.metaKey){
+      const pairs = {'(':')', '[':']', '{':'}', '"':'"', "'":"'"};
+      if(pairs[e.key]){
+        // Only auto-close if next char is not closing bracket or word char
+        const nextChar = val[start];
+        const skip = nextChar && /[\w"']/.test(nextChar);
+        if(!skip && start === end){
+          e.preventDefault();
+          const close = pairs[e.key];
+          insertAt(this, start, end, e.key + close);
+          // move cursor between the pair
+          this.selectionStart = this.selectionEnd = start + 1;
+        }
+      }
+      // ── Skip over closing bracket if already there ─────────────────────
+      const closers = new Set([')', ']', '}']);
+      if(closers.has(e.key) && val[start] === e.key && start === end){
+        e.preventDefault();
+        this.selectionStart = this.selectionEnd = start + 1;
+      }
+      // ── Colon at end of line: just let it type, auto-indent on Enter ───
+      // (no special action needed — Enter handler covers it)
+    }
+  });
+
+  // Sync Tab key display on textarea (prevent focus loss)
+  ed.addEventListener('keypress', function(e){
+    if(e.key === 'Enter') e.preventDefault(); // handled above
+  });
+}
+
+function getCurrentLine(text, pos){
+  const start = text.lastIndexOf('\n', pos - 1) + 1;
+  const end   = text.indexOf('\n', pos);
+  return text.slice(start, end === -1 ? text.length : end);
+}
+
+function getIndent(line){
+  const m = line.match(/^(\s*)/);
+  return m ? m[1] : '';
+}
+
+function insertAt(el, start, end, text){
+  // Use execCommand for undo support where available, fall back to manual
+  el.focus();
+  el.setSelectionRange(start, end);
+  if(!document.execCommand('insertText', false, text)){
+    // Fallback (Firefox)
+    const before = el.value.slice(0, start);
+    const after  = el.value.slice(end);
+    el.value = before + text + after;
+    el.selectionStart = el.selectionEnd = start + text.length;
+  }
+  el.dispatchEvent(new Event('input'));
+}
+
+// ===== CONFETTI =====
+function confetti(){const c=['#FFD54F','#FF7043','#4FC3F7','#81C784','#CE93D8','#F48FB1'];for(let i=0;i<60;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.cssText=`left:${Math.random()*100}vw;background:${c[Math.floor(Math.random()*c.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;border-radius:${Math.random()>.5?'50%':'2px'}`;document.body.appendChild(el);setTimeout(()=>el.remove(),3000);}}
+</script>
+
+
+</div></body></html>
